@@ -8,9 +8,13 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = 3000;
 const HOST = '0.0.0.0';
-const ENTRY_FILE = path.join(__dirname, 'buse_surpriz_v3.html');
+const ENTRY_FILE = path.join(__dirname, 'index.html');
 
 app.get('/', (_req, res) => {
+  res.sendFile(ENTRY_FILE);
+});
+
+app.get('/index.html', (_req, res) => {
   res.sendFile(ENTRY_FILE);
 });
 
