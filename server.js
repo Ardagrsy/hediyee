@@ -10,6 +10,8 @@ const PORT = 3000;
 const HOST = '0.0.0.0';
 const ENTRY_FILE = path.join(__dirname, 'index.html');
 
+app.use('/assets/media', express.static(path.join(__dirname, 'assets', 'media')));
+
 app.get('/', (_req, res) => {
   res.sendFile(ENTRY_FILE);
 });
