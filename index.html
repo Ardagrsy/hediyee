@@ -537,19 +537,21 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
 <section class="page cinema-dialogue" id="pQR"><div class="inner">
  <div class="kicker">Asıl sürpriz</div><h1>Şimdi kameranı aç.</h1>
  <p>Buradan sonrası için telefonunun kamerasıyla şu karekodu okutman yeterli…</p>
- <div class="qr-card" id="qrCard">
-  <div class="qr-slot" aria-label="Karekod alanı">
-   <span class="qr-corner tl"></span><span class="qr-corner tr"></span>
-   <span class="qr-corner bl"></span><span class="qr-corner br"></span>
-   <div class="qr-placeholder">
-    <span class="qr-star">✦</span>
-    <b>Karekod alanı</b>
-    <small>Hazır olunca buraya eklenecek</small>
+ <div class="qr-stage">
+  <div class="qr-aura" aria-hidden="true"></div>
+  <div class="qr-card" id="qrCard">
+   <span class="qr-corner tl" aria-hidden="true"></span>
+   <span class="qr-corner tr" aria-hidden="true"></span>
+   <span class="qr-corner bl" aria-hidden="true"></span>
+   <span class="qr-corner br" aria-hidden="true"></span>
+   <div class="qr-head"><span class="qr-spark">✦</span><span>Sürprizi aç</span><span class="qr-spark">✦</span></div>
+   <div class="qr-slot" aria-label="Sürpriz karekodu">
+    <img src="./assets/media/buse-qr.png" alt="Sürprizi açmak için okutulacak karekod" decoding="async">
    </div>
+   <div class="qr-foot">Telefonunun kamerasını yaklaştır</div>
   </div>
  </div>
- <div class="small" style="color:#d7c1b6;margin-top:12px">Hazır olduğunda okut.</div>
- <div class="nav-row" style="margin-top:8px">
+ <div class="nav-row" style="margin-top:16px">
   <button class="btn" onclick="go(10)">Devam et</button>
  </div>
 </div></section>
@@ -603,19 +605,25 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
 .gift-vote-reply.show{margin:16px auto 4px;max-height:140px;opacity:1}
 .gift-vote-next{display:none;margin:16px auto 0!important}
 .gift-vote-next.show{display:inline-flex;align-items:center;justify-content:center;animation:fade .45s ease both}
-.qr-card{width:min(74vw,244px);margin:20px auto 6px;padding:16px;background:#fffaf4;border-radius:14px;box-shadow:0 22px 50px #0006,0 0 0 1px #f4d7cb33}
-.qr-slot{position:relative;aspect-ratio:1;border-radius:8px;background:repeating-linear-gradient(45deg,#f6eee4 0,#f6eee4 10px,#efe4d7 10px,#efe4d7 20px);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.qr-slot img{width:100%;height:100%;object-fit:contain;display:block;border-radius:6px}
-.qr-corner{position:absolute;width:18px;height:18px;border:2.5px solid #9e7464;opacity:.7}
-.qr-corner.tl{left:12px;top:12px;border-right:0;border-bottom:0;border-radius:4px 0 0 0}
-.qr-corner.tr{right:12px;top:12px;border-left:0;border-bottom:0;border-radius:0 4px 0 0}
-.qr-corner.bl{left:12px;bottom:12px;border-right:0;border-top:0;border-radius:0 0 0 4px}
-.qr-corner.br{right:12px;bottom:12px;border-left:0;border-top:0;border-radius:0 0 4px 0}
-.qr-placeholder{padding:16px;text-align:center;color:#5a463d}
-.qr-placeholder .qr-star{display:block;font-size:18px;color:var(--rose);margin-bottom:6px}
-.qr-placeholder b{display:block;font:600 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.qr-placeholder small{display:block;font:italic 12.5px/1.4 Georgia,"Times New Roman",serif;color:#826e62}
-@media(prefers-reduced-motion:reduce){.cinema *{animation:none!important;transition:none!important}}
+@property --qr-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+.qr-stage{position:relative;display:inline-flex;align-items:center;justify-content:center;margin:24px auto 8px;padding:12px;isolation:isolate}
+.qr-aura{position:absolute;inset:-24px;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(232,163,155,.32),transparent 54%),radial-gradient(circle at 66% 72%,rgba(244,215,203,.24),transparent 58%),radial-gradient(circle at 50% 50%,rgba(118,52,74,.38),transparent 70%);filter:blur(28px);animation:qrAura 6.5s ease-in-out infinite alternate}
+.qr-card{position:relative;width:min(78vw,286px);padding:18px 20px 16px;border-radius:28px;background:linear-gradient(155deg,rgba(255,244,237,.12) 0%,rgba(34,21,29,.84) 48%,rgba(15,10,16,.92) 100%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 28px 60px rgba(0,0,0,.58),0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,244,237,.24),inset 0 -1px 0 rgba(255,244,237,.05);border:1px solid rgba(244,215,203,.18);animation:qrFloat 6s ease-in-out infinite}
+.qr-card::before{content:'';position:absolute;inset:-1px;border-radius:28px;padding:1.5px;background:conic-gradient(from var(--qr-angle),transparent 0deg,rgba(244,215,203,.65) 55deg,rgba(227,156,154,.85) 95deg,transparent 145deg,transparent 215deg,rgba(244,215,203,.42) 265deg,transparent 330deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;animation:qrRing 9s linear infinite;opacity:.85}
+.qr-corner{position:absolute;width:16px;height:16px;border:2px solid rgba(244,215,203,.68);pointer-events:none;filter:drop-shadow(0 0 6px rgba(244,215,203,.32))}
+.qr-corner.tl{left:-7px;top:-7px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.qr-corner.tr{right:-7px;top:-7px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.qr-corner.bl{left:-7px;bottom:-7px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.qr-corner.br{right:-7px;bottom:-7px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.qr-head{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:13px;font:600 10px/1 Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f3dfd5}
+.qr-spark{font-size:9px;color:#e8a8a0;opacity:.9}
+.qr-slot{position:relative;aspect-ratio:1;padding:6px;border-radius:18px;background:#fffdfd;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 1px rgba(72,22,42,.06)}
+.qr-slot img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px;image-rendering:pixelated;image-rendering:crisp-edges}
+.qr-foot{margin-top:13px;padding-top:11px;border-top:1px solid rgba(244,215,203,.16);font:italic 12.5px/1.35 Georgia,"Times New Roman",serif;color:#d9c3b8;letter-spacing:.01em}
+@keyframes qrAura{0%{opacity:.78;transform:scale(.95)}100%{opacity:1;transform:scale(1.06)}}
+@keyframes qrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes qrRing{to{--qr-angle:360deg}}
+@media(prefers-reduced-motion:reduce){.cinema *,.qr-aura,.qr-card,.qr-card::before{animation:none!important;transition:none!important}}
 .bouquet-stage #bouquetVideo{opacity:0;transition:opacity 1.2s ease;background:transparent}
 .bouquet-stage.go #bouquetVideo{opacity:1}
 .pre{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;transition:opacity .9s;pointer-events:none}
