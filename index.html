@@ -101,13 +101,17 @@ p{font-size:16.5px;line-height:1.72;color:#65594f;margin:12px auto;max-width:390
 .page{min-height:100vh}@supports(height:100svh){.page{min-height:100svh}}
 html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-appearance:none}
 .stage{position:relative;width:100%;height:min(60vh,96vw,520px);margin:22px auto 18px;border-radius:6px;overflow:hidden;background:#1c1714;box-shadow:0 18px 40px #3b2a1c33}
-.stage img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .9s ease}
+.slide-deck{position:absolute;inset:0;z-index:1}
+.slide-item{position:absolute;inset:0;display:none}
+.slide-item.is-active{display:block;animation:slideIn .38s ease both}
+@keyframes slideIn{from{opacity:0}to{opacity:1}}
+.stage img{position:absolute;inset:0;width:100%;height:100%}
 .stage .bg{object-fit:cover;filter:blur(22px) brightness(.62) saturate(1.1);transform:scale(1.25)}
-.stage .fg{object-fit:contain;animation:kb 9s ease-out both}
-.stage.swap img{opacity:0;transition:none}
+.stage .fg{object-fit:contain}
+.slide-item.is-active .fg{animation:kb 9s ease-out both}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
-.stage .number{position:absolute;right:12px;bottom:9px;color:#fff;font:11px Arial,sans-serif;text-shadow:0 1px 4px #000;z-index:2}
-.caption{transition:opacity .6s}.caption.out{opacity:0}
+.stage .number{position:absolute;right:12px;bottom:9px;color:#fff;font:11px Arial,sans-serif;text-shadow:0 1px 4px #000;z-index:3}
+.caption{transition:opacity .35s ease}.caption.out{opacity:0}
 .sound-btn{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid #c9ad9166;background:#fffaf4cc;color:#51463d;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px #59452d14;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
 .sound-btn:active{transform:scale(.94)}
 .sound-btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
@@ -417,11 +421,11 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
  <div class="kicker" id="photoKicker">Birlikte geçen zamanlar</div><h1 id="photoTitle">O günlerden biri…</h1>
  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Fotoğrafın arka yüzündeki notu görmek için dokun">
   <div class="stage-inner">
-   <div class="stage-face stage-front"><img class="bg" id="bgImg" alt=""><img class="fg" id="fgImg" alt="Anı fotoğrafı"><div class="number" id="photoNumber"></div></div>
+   <div class="stage-face stage-front"><div class="slide-deck" id="slideDeck"></div><div class="number" id="photoNumber"></div></div>
    <div class="stage-face stage-back">
     <div class="back-kicker" id="backKicker">Anı notu</div>
     <p class="back-note" id="backNote"></p>
-    <div class="back-rule"></div>
+    <div class="back-rule" id="backRule"></div>
     <p class="back-osman" id="backOsman"></p>
    </div>
   </div>
@@ -553,7 +557,7 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
 #bouquetVideo::-webkit-media-controls,#bouquetVideo::-webkit-media-controls-overlay-play-button,#bouquetVideo::-webkit-media-controls-start-playback-button,#bouquetVideo::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
 #bouquetVideo{background:transparent!important}
 </style>
-<script>const PHOTOS=['./assets/media/photo-1.jpg','./assets/media/photo-2.jpg','./assets/media/photo-3.jpg','./assets/media/photo-4.jpg','./assets/media/photo-5.jpg','./assets/media/photo-6.jpg','./assets/media/photo-7.jpg','./assets/media/photo-8.jpg','./assets/media/photo-9.jpg','./assets/media/photo-irmak-1.jpg'];const BOUQUET_SRC='./assets/media/bouquet.mp4';</script>
+<script>const PHOTOS=['./assets/media/photo-1.jpg','./assets/media/photo-2.jpg','./assets/media/photo-3.jpg','./assets/media/photo-4.jpg','./assets/media/photo-5.jpg','./assets/media/photo-6.jpg','./assets/media/photo-7.jpg','./assets/media/photo-8.jpg','./assets/media/photo-9.jpg','./assets/media/photo-irmak-1.jpg','./assets/media/photo-irmak-2.jpg','./assets/media/photo-irmak-3.jpg','./assets/media/photo-irmak-4.jpg','./assets/media/photo-irmak-5.jpg','./assets/media/photo-irmak-6.jpg'];const BOUQUET_SRC='./assets/media/bouquet.mp4';</script>
 <script>
 const pages=[...document.querySelectorAll('.page')];
 let cinemaTimer=null, cinemaRAF=null, envTimer=null, revealTimer=null, envOpening=false, cinemaStarted=false, bouquetURL=null;
@@ -806,14 +810,19 @@ const slides=[
  /* 1. Sınıf anıları */
  {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Kalabalık ama güzel günler',src:PHOTOS[0],caption:'“O zaman sıradan bir gündü belki ama şimdi bakınca ne güzel günlermiş.”'},
  {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Bir başka güzel gün',src:PHOTOS[1],caption:'“Şu fotoğrafa bakınca insan ister istemez gülümsüyor.”'},
- {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Güzel zamanlardı',src:PHOTOS[6],caption:'“İyi ki böyle anılar biriktirmişiz.”'},
  {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Zaman ne çabuk geçmiş',src:PHOTOS[8],caption:'“Daha o zamanlardan ne anılar biriktirmişiz.”'},
  /* 2. Osman’la anılar */
- {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bu ikili…',src:PHOTOS[2],caption:'“Bu ikilinin olduğu yerde normal bir gün geçmesi zaten beklenemez. 😂”'},
- {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bir fotoğraf daha',src:PHOTOS[4],caption:'“Bazı anılar anlatılmaz, fotoğrafına bakıp gülünür.”'},
+ {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bu ikili…',src:PHOTOS[2],noteAuthor:'Osman',caption:'“Bu ikilinin olduğu yerde normal bir gün geçmesi zaten beklenemez. 😂”'},
+ {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bir fotoğraf daha',src:PHOTOS[4],noteAuthor:'Osman',caption:'“Bazı anılar anlatılmaz, fotoğrafına bakıp gülünür.”'},
  /* 3. Irmak’la anılar */
- {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[9],backDate:'11 Aralık 2025',backNote:'Benim hep iyi ki diyeceğim insan',noteAuthor:'Irmak',authorNote:'“Bu kare hep burada kalsın.”',caption:'“Benim hep iyi ki diyeceğim insan.”'},
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[9],backDate:'11 Aralık 2025',backNote:'“Benim hep iyi ki diyeceğim insan”',noteAuthor:'Irmak',caption:'“Benim hep iyi ki diyeceğim insan”'},
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Osman, Irmak & Buse',src:PHOTOS[10],backDate:'24 Aralık',backNote:'“Hep böyle gülmemiz dileğiyle iyikiler 😜”',noteAuthor:'Irmak',caption:'“Hep böyle gülmemiz dileğiyle iyikiler 😜”'},
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[11],backDate:'3 Mart',backNote:'“Biriktirdiğimiz güzelliklere”',noteAuthor:'Irmak',caption:'“Biriktirdiğimiz güzelliklere”'},
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Osman, Irmak & Buse',src:PHOTOS[12],backDate:'9 Mart',backNote:'“Marjinal insanlar sushi yemeye giderken 🙌”',noteAuthor:'Irmak',caption:'“Marjinal insanlar sushi yemeye giderken 🙌”'},
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[13],backDate:'12 Eylül',backNote:'“Benim bir tanem”',noteAuthor:'Irmak',caption:'“Benim bir tanem”'},
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[14],backDate:'9 Haziran',backNote:'“Giyinme kabinine beraber girdiğimiz bacıyla yeahh 😜😜😜”',noteAuthor:'Irmak',caption:'“Giyinme kabinine beraber girdiğimiz bacıyla yeahh 😜😜😜”'},
  /* 4. Buse’den tek kareler */
+ {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'Güzel zamanlardı',src:PHOTOS[6],caption:'“İyi ki böyle anılar biriktirmişiz.”'},
  {chapter:'Buse’den kareler',group:'Küçük bir an',title:'Bunu da koyalım dedim',src:PHOTOS[3],caption:'“Bunu özellikle koymasam olmazdı. 😂”'},
  {chapter:'Buse’den kareler',group:'Küçük bir an',title:'Tam da böyle',src:PHOTOS[5],caption:'“Kameraya yakalanan güzel anlardan biri daha.”'},
  {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'Bu fotoğrafı seviyorum',src:PHOTOS[7],caption:'“Bazı fotoğraflar gerçekten güzel bir anı olarak kalıyor.”'}
@@ -859,8 +868,31 @@ function showChapterFlash(group){
  if(chapterTimer)clearTimeout(chapterTimer);
  chapterTimer=setTimeout(hideChapterFlash,3500);
 }
+const slideDeck=document.getElementById('slideDeck');
+const slideEls=slides.map((s,i)=>{
+ const item=document.createElement('div');
+ item.className='slide-item'+(i===0?' is-active':'');
+ item.dataset.index=String(i);
+ const bg=document.createElement('img');
+ bg.className='bg';
+ bg.alt='';
+ bg.decoding='async';
+ bg.loading='eager';
+ bg.src=s.src;
+ const fg=document.createElement('img');
+ fg.className='fg';
+ fg.alt=s.title||'Anı fotoğrafı';
+ fg.decoding='async';
+ fg.loading='eager';
+ fg.src=s.src;
+ item.appendChild(bg);
+ item.appendChild(fg);
+ if(slideDeck)slideDeck.appendChild(item);
+ return item;
+});
+let lastSwipeAt=0;
 function renderPhoto(first){
- const p=slides[idx],st=document.getElementById('stage'),cap=document.getElementById('photoCaption');
+ const p=slides[idx],cap=document.getElementById('photoCaption');
  setCardFlip(false);
  const ch=p.chapter||p.group;
  const showIntro=!first&&!seenChapters.has(ch);
@@ -869,25 +901,41 @@ function renderPhoto(first){
  document.getElementById('photoTitle').textContent=p.title;
  document.getElementById('backKicker').textContent=(p.backDate?p.backDate+' · ':'')+p.group;
  document.getElementById('backNote').textContent=p.backNote||p.caption;
+ const ruleEl=document.getElementById('backRule');
  const osmanEl=document.getElementById('backOsman');
- const author=p.noteAuthor||(p.group&&p.group.indexOf('Irmak')!==-1?'Irmak':'Osman');
- const defaultNote=author==='Irmak'?'“Buse’yle bu anı koymasak gerçekten ayıp olurdu.”':'“Bu kareyi albümde görünce yine güldüm.”';
- if(osmanEl){osmanEl.textContent='';const lbl=document.createElement('strong');lbl.textContent=author+': ';osmanEl.appendChild(lbl);osmanEl.appendChild(document.createTextNode(p.authorNote||p.osmanNote||defaultNote))}
- cap.classList.add('out');
- st.classList.add('swap');
- const fg=document.getElementById('fgImg'),bg=document.getElementById('bgImg');
- fg.src=p.src;bg.src=p.src;
- if(idx<slides.length-1){const pre=new Image();pre.src=slides[idx+1].src}
- if(showIntro){showChapterFlash(ch)}else{hideChapterFlash();if(!first)playSound('page')}
- setTimeout(()=>{st.classList.remove('swap');fg.style.animation='none';void fg.offsetWidth;fg.style.animation='';cap.textContent=p.caption;cap.classList.remove('out')},first?0:60);
+ if(p.noteAuthor){
+  if(ruleEl)ruleEl.style.display='';
+  if(osmanEl){osmanEl.style.display='';osmanEl.textContent='— '+p.noteAuthor}
+ }else{
+  if(ruleEl)ruleEl.style.display='none';
+  if(osmanEl){osmanEl.style.display='none';osmanEl.textContent=''}
+ }
  document.getElementById('photoNumber').textContent=String(idx+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
  [...progress.children].forEach((d,i)=>d.classList.toggle('on',i===idx));
  document.getElementById('nextPhoto').textContent=idx===slides.length-1?'Anılarımız devam etsin':'Sonraki fotoğraf';
  const prevBtn=document.getElementById('prevPhoto');
  if(prevBtn)prevBtn.classList.toggle('off',idx===0);
+ slideEls.forEach((el,i)=>{
+  const active=i===idx;
+  el.classList.toggle('is-active',active);
+  if(active&&!first){
+   el.style.animation='none';
+   void el.offsetWidth;
+   el.style.animation='';
+  }
+ });
+ if(cap){
+  cap.textContent=p.caption;
+  cap.classList.remove('out');
+ }
+ if(showIntro){showChapterFlash(ch)}else{hideChapterFlash();if(!first)playSound('page')}
 }
-function next(){if(idx<slides.length-1){idx++;renderPhoto()}else{go(3)}}
-function prev(){if(idx>0){idx--;renderPhoto()}}
+function isChapterFlashOpen(){
+ const cf=document.getElementById('chapterFlash');
+ return !!(cf&&cf.classList.contains('show'));
+}
+function next(){if(isChapterFlashOpen()){hideChapterFlash();return}if(idx<slides.length-1){idx++;renderPhoto()}else{go(3)}}
+function prev(){if(isChapterFlashOpen()){hideChapterFlash();return}if(idx>0){idx--;renderPhoto()}}
 document.addEventListener('keydown',e=>{
  const p2=document.getElementById('p2');
  if(!p2||!p2.classList.contains('active'))return;
@@ -896,16 +944,21 @@ document.addEventListener('keydown',e=>{
 });
 (()=>{
  const st=document.getElementById('stage');if(!st)return;
- let sx=0,sy=0,tracking=false,swiped=false;
- st.addEventListener('touchstart',e=>{if(!e.touches||e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;tracking=true;swiped=false},{passive:true});
+ let sx=0,sy=0,tracking=false;
+ st.addEventListener('touchstart',e=>{
+  if(isChapterFlashOpen()){tracking=false;return}
+  if(!e.touches||e.touches.length!==1)return;
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;tracking=true;
+ },{passive:true});
  st.addEventListener('touchend',e=>{
   if(!tracking||!e.changedTouches||!e.changedTouches.length)return;
   tracking=false;
+  if(isChapterFlashOpen())return;
   const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-  if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;if(dx<0)next();else prev()}
+  if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.3){lastSwipeAt=Date.now();if(dx<0)next();else prev()}
  },{passive:true});
- st.addEventListener('click',()=>{if(swiped){swiped=false;return}toggleCardFlip()});
- st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCardFlip()}});
+ st.addEventListener('click',()=>{if(isChapterFlashOpen())return;if(Date.now()-lastSwipeAt<350)return;toggleCardFlip()});
+ st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(isChapterFlashOpen()){hideChapterFlash()}else{toggleCardFlip()}}});
 })();
 
 const EXTRA_KEY='buse_extra_photo_v1';
