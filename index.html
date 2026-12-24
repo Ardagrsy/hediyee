@@ -551,30 +551,7 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
    <div class="qr-foot">Telefonunun kamerasını yaklaştır</div>
   </div>
  </div>
- <div class="nav-row" style="margin-top:16px">
-  <button class="btn" onclick="go(10)">Devam et</button>
- </div>
 </div></section>
-
-<section class="page cinema" id="p8">
- <div class="cinema-bg"></div>
- <div class="cinema-grain"></div>
- <div class="cinema-content">
-  <div class="cinema-kicker" id="cinemaKicker">SENİN İÇİN</div>
-  <h1 id="cinemaTitle">İyi ki varsın.</h1>
-  <div class="bouquet-stage">
-   <video id="bouquetVideo" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen"  playsinline muted preload="auto" webkit-playsinline aria-label="Kurdeleli pembe lale buketi animasyonu"></video>
-   <div class="pre"><b></b><i></i><i></i><i></i><i></i></div>
-   <div class="light-orb"></div>
-  </div>
-  <p id="cinemaCaption">Bazı anılar uzaktan güzeldir, ama en güzeli yanında yaşayabildiklerimiz.</p>
-  <div class="cinema-controls" id="cinemaControls">
-   <button class="btn" onclick="startCinema()">Son sürprizi aç</button>
-  </div>
-  <div class="small" id="cinemaEnding" style="color:#cbb8af;margin-top:16px;opacity:0;transition:opacity 1.2s ease">Hikâyenin sonu. Sürprizin başlangıcı.</div>
-  <div id="cinemaReplayHome" style="opacity:0;pointer-events:none;transition:opacity 1.2s ease"><button type="button" class="quiet-link" style="color:#cbb8af" onclick="go(0)">Başa dön</button></div>
- </div>
-</section>
 <style>
 /* Cinematic bouquet scene */
 .cinema{position:relative;isolation:isolate;overflow:hidden;background:#08090d;color:#f7eee7;min-height:100svh}
@@ -702,8 +679,6 @@ function toggleSound(){
   stopAmbientMusic();
  }else{
   playSound('tap');
-  const p8=document.getElementById('p8');
-  if(p8&&p8.classList.contains('active')&&cinemaStarted)startAmbientMusic();
  }
 }
 function playTone(ctx,freq,start,dur,gainPeak,type){
@@ -889,7 +864,7 @@ function go(n,silent){
  if(envTimer){clearTimeout(envTimer);envTimer=null}
  if(revealTimer){clearTimeout(revealTimer);revealTimer=null}
  if(n!==3&&typeof hideChapterFlash==='function')hideChapterFlash();
- if(n!==10)stopAmbientMusic();
+ stopAmbientMusic();
  pages.forEach((p,i)=>p.classList.toggle('active',i===n));
  document.body.classList.toggle('cinema-mode',n>=7);
  window.scrollTo(0,0);
@@ -900,7 +875,6 @@ function go(n,silent){
   if(!seenChapters.has(ch)){seenChapters.add(ch);showChapterFlash(ch)}
  }
  if(n===7){resetGiftVote()}
- if(n===10){resetCinema()}
 }
 const slides=[
  /* 1. Sınıf anıları */
@@ -1126,71 +1100,6 @@ try{const savedNote=localStorage.getItem(EXTRA_NOTE_KEY);const noteEl=document.g
 function removeExtraPhoto(){applyExtraPhoto('','');try{localStorage.removeItem(EXTRA_KEY);localStorage.removeItem(EXTRA_DATE_KEY)}catch(e){}}
 try{const saved=localStorage.getItem(EXTRA_KEY);if(saved)applyExtraPhoto(saved,localStorage.getItem(EXTRA_DATE_KEY)||'')}catch(e){}
 
-/* Python ile üretilen MP4 buket videosu; telefon yalnızca videoyu oynatır. */
-const bouquetVideo=document.getElementById('bouquetVideo');
-let bouquetEndedHandler=null, bouquetTimeHandler=null;
-function resetCinema(){
- cinemaStarted=false;stopAmbientMusic();document.querySelector('.bouquet-stage').classList.remove('go');
- if(cinemaTimer){clearTimeout(cinemaTimer);cinemaTimer=null}
- if(bouquetEndedHandler){bouquetVideo.removeEventListener('ended',bouquetEndedHandler);bouquetEndedHandler=null;}
- if(bouquetTimeHandler){bouquetVideo.removeEventListener('timeupdate',bouquetTimeHandler);bouquetTimeHandler=null;}
- document.getElementById('cinemaTitle').textContent='İyi ki varsın.';
- document.getElementById('cinemaKicker').textContent='SENİN İÇİN';
- document.getElementById('cinemaCaption').textContent='Bazı anılar uzaktan güzeldir, ama en güzeli yanında yaşayabildiklerimiz.';
- document.getElementById('cinemaCaption').style.opacity=1;
- document.getElementById('cinemaEnding').style.opacity=0;
- const home=document.getElementById('cinemaReplayHome');if(home){home.style.opacity=0;home.style.pointerEvents='none'}
- document.getElementById('cinemaControls').innerHTML='<button class="btn" onclick="startCinema()">Son sürprizi aç</button>';
- bouquetVideo.pause();
- bouquetVideo.removeAttribute('src');
- bouquetVideo.load();
-}
-function startCinema(){
- if(cinemaStarted)return;
- cinemaStarted=true;document.querySelector('.bouquet-stage').classList.add('go');
- playSound('bloom');
- setTimeout(()=>{if(cinemaStarted)startAmbientMusic()},900);
- document.getElementById('cinemaControls').innerHTML='';
- document.getElementById('cinemaCaption').textContent=' ';
- document.getElementById('cinemaEnding').style.opacity=0;
- bouquetVideo.muted=true;bouquetVideo.setAttribute('playsinline','');bouquetVideo.src=BOUQUET_SRC;
- let hinted=false; let finished=false;
- const finish=()=>{
-  if(finished)return;
-  finished=true;
-  if(cinemaTimer){clearTimeout(cinemaTimer);cinemaTimer=null}
-  if(bouquetEndedHandler){bouquetVideo.removeEventListener('ended',bouquetEndedHandler);bouquetEndedHandler=null}
-  if(bouquetTimeHandler){bouquetVideo.removeEventListener('timeupdate',bouquetTimeHandler);bouquetTimeHandler=null}
-  afterBouquet();
- };
- const p=bouquetVideo.play();if(p&&p.catch)p.catch(()=>finish());
- bouquetVideo.addEventListener('error',finish,{once:true});
- bouquetEndedHandler=finish;
- bouquetVideo.addEventListener('ended',finish,{once:true});
- bouquetTimeHandler=()=>{
-  if(bouquetVideo.currentTime>=5.6&&!hinted){
-   hinted=true;
-   const c=document.getElementById('cinemaCaption');
-   c.style.transition='opacity 1.2s';
-   c.style.opacity=0;
-   c.textContent='Mesafeler ne olursa olsun, hep güzel anılar biriktirmeye devam edelim.';
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.opacity=1}));
-  }
-  if(bouquetVideo.duration&&bouquetVideo.currentTime>=bouquetVideo.duration-0.06)finish();
- };
- bouquetVideo.addEventListener('timeupdate',bouquetTimeHandler);
- cinemaTimer=setTimeout(finish,11800);/* iOS 'ended' gelmezse yedek */
-}
-function afterBouquet(){
- const c=document.getElementById('cinemaCaption');
- c.style.transition='opacity 1.2s';
- c.textContent='Mesafeler ne olursa olsun, hep güzel anılar biriktirmeye devam edelim.';
- c.style.opacity=1;
- document.getElementById('cinemaEnding').style.opacity=1;
- playSound('ending');
- const home=document.getElementById('cinemaReplayHome');if(home){home.style.opacity=1;home.style.pointerEvents='auto'}
- document.getElementById('cinemaControls').innerHTML='<button class="btn" onclick="resetCinema();startCinema()">Tekrar izle</button>';
-}
 renderPhoto(true);
 </script>
 </body>
