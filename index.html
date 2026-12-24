@@ -18,10 +18,10 @@ button{font:inherit}
 .page.active{display:flex;animation:fade .65s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .inner{width:min(100%,520px);text-align:center}
-.kicker{font:11px/1.4 Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--rose);margin-bottom:18px}
-h1{font-size:clamp(31px,8vw,48px);font-weight:400;line-height:1.12;margin:0 0 18px;text-wrap:balance}
-p{font-size:17px;line-height:1.7;color:#65594f;margin:12px auto;max-width:420px}
-.small{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
+.kicker{font:11px/1.4 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin:0 auto 14px}
+h1{font-size:clamp(28px,6.8vw,42px);font-weight:400;line-height:1.18;letter-spacing:-.01em;margin:0 auto 16px;max-width:440px;text-wrap:balance}
+p{font-size:16.5px;line-height:1.72;color:#65594f;margin:12px auto;max-width:390px;text-wrap:pretty}
+.small{font:12px/1.5 Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
 .btn{border:1px solid #c9ad91;background:#fffaf4;color:#51463d;border-radius:999px;padding:14px 24px;margin:22px 5px 0;min-height:48px;cursor:pointer;box-shadow:0 5px 18px #715b4412;transition:.2s}
 .btn:active{transform:scale(.97)}
 .btn-back{padding:14px 18px;min-width:50px}
@@ -74,8 +74,8 @@ p{font-size:17px;line-height:1.7;color:#65594f;margin:12px auto;max-width:420px}
 .photo:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff55 48%,transparent 70%),radial-gradient(ellipse at 50% 120%,#806b58aa,transparent 58%)}
 .photo .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#fffaf4;text-shadow:0 2px 8px #59452d88;font:12px/1.6 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .photo .number{position:absolute;right:12px;bottom:9px;color:#fff;font:11px Arial,sans-serif;text-shadow:0 1px 4px #333}
-.caption{font-size:18px;font-style:italic;line-height:1.55;min-height:58px}
-.progress{display:flex;gap:6px;justify-content:center;margin:18px 0}
+.caption{font-size:17px;font-style:italic;line-height:1.62;max-width:400px;margin:10px auto 0;min-height:54px;text-wrap:balance}
+.progress{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:340px;margin:18px auto}
 .progress button{position:relative;width:18px;height:4px;padding:0;border:0;background:#d8cbbd;border-radius:5px;cursor:pointer;transition:background .25s ease,transform .2s ease}
 .progress button:before{content:"";position:absolute;inset:-14px -3px}
 .progress button.on{background:var(--rose);transform:scaleX(1.15)}
@@ -151,6 +151,137 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
 .petal-rain i.spark{width:5px;height:5px;border-radius:50%;background:#f9dfb4;box-shadow:0 0 10px 2px #f6ca8866}
 .petal-rain.go i{animation:petalFall var(--dur,6s) linear var(--del,0s) infinite}
 @keyframes petalFall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0deg)}12%{opacity:.72}85%{opacity:.55}100%{opacity:0;transform:translate3d(var(--dx,30px),105vh,0) rotate(var(--rot,220deg))}}
+.chapter-flash{position:absolute;inset:0;z-index:8;border-radius:6px;background:rgba(255,250,244,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 26px;text-align:center;opacity:0;pointer-events:none;transform:scale(.96);transition:opacity .38s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.chapter-flash.show{opacity:1;pointer-events:auto;transform:scale(1)}
+.chapter-kicker{font:10px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin:0 0 12px}
+.chapter-title{font-size:clamp(26px,6.2vw,34px);font-weight:400;line-height:1.18;color:var(--ink);margin:0 auto 14px;max-width:300px;text-wrap:balance}
+.chapter-rule{width:40px;height:1px;background:#dccab6;margin:0 auto 14px}
+.chapter-line{font-size:16px;font-style:italic;line-height:1.65;color:#65594f;margin:0 auto;max-width:290px;text-wrap:balance}
+.chapter-skip{font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px;opacity:.75}
+#photoTitle{font-size:clamp(24px,6vw,34px);line-height:1.2;min-height:1.2em;margin-bottom:16px}
+.ny-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ny-snow i{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#fff9f0;box-shadow:0 0 6px #ecd2a288;opacity:0;animation:nySnow var(--sd,9s) linear var(--sdel,0s) infinite}
+.ny-snow i.g{width:3px;height:3px;background:#e5c384;box-shadow:0 0 8px #e5c38499}
+@keyframes nySnow{0%{opacity:0;transform:translate3d(0,0,0)}14%{opacity:.65}82%{opacity:.48}100%{opacity:0;transform:translate3d(var(--sdx,22px),102vh,0)}}
+#p0{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#fbf4ea 0%,#f4eee6 58%,#ede4d8 100%)}
+#p0 .inner{position:relative;z-index:2;width:min(100%,480px)}
+#p0 .kicker{margin-bottom:8px}
+.ny-stage{position:relative;width:min(100%,356px);height:clamp(268px,76vw,316px);margin:4px auto 4px;display:flex;align-items:flex-end;justify-content:center}
+.ny-halo{position:absolute;width:300px;height:280px;left:50%;top:40%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f8e3b875 0%,#efd3c32e 42%,transparent 72%);pointer-events:none;transition:opacity .75s ease}
+.ny-tree{position:absolute;left:50%;bottom:24px;width:min(76%,268px);transform:translateX(-50%);transform-origin:center bottom;pointer-events:none;transition:opacity .75s ease,transform .85s cubic-bezier(.22,1,.36,1),filter .75s ease;z-index:1;filter:drop-shadow(0 12px 18px #3f332620)}
+.ny-tree .star-glow{animation:starBreath 3.8s ease-in-out infinite;transform-origin:150px 26px}
+.ny-tree .fairy{animation:fairyTwinkle var(--fd,3.6s) ease-in-out var(--fdel,0s) infinite}
+@keyframes starBreath{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.14)}}
+@keyframes fairyTwinkle{0%,100%{opacity:.28}50%{opacity:1}}
+.ny-floor{position:absolute;left:50%;bottom:2px;width:90%;height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,#6c533c36 0%,#6c533c14 48%,transparent 74%);pointer-events:none;z-index:1;transition:opacity .7s ease}
+.ny-decor{position:absolute;bottom:10px;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:2;transition:opacity .7s ease;box-shadow:0 3px 6px #3a2b1e2e,inset -2px -2px 3px #00000022,inset 2px 2px 3px #ffffff88}
+.ny-decor.d1{left:14px;background:radial-gradient(circle at 35% 30%,#f5dfae,#c9a262)}
+.ny-decor.d2{right:16px;bottom:8px;width:8.5px;height:8.5px;background:radial-gradient(circle at 35% 30%,#e8b4a8,#b77d70)}
+.ny-decor.d3{left:30%;bottom:6px;width:6px;height:6px;background:radial-gradient(circle at 35% 30%,#fff6eb,#d5c2ae)}
+.gift-btn{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:none;z-index:3;transition:opacity .65s ease,transform .6s cubic-bezier(.22,1,.36,1),filter .65s ease}
+.gift-btn:focus-visible .gift-base{box-shadow:0 0 0 3px var(--rose),0 12px 24px #4a352028}
+@media(hover:hover){.ny-stage:not(.unwrapped) .gift-btn:hover{transform:translateY(-3px)}.ny-stage:not(.unwrapped) .gift-buse:hover{transform:translateX(-50%) translateY(-3px)}}
+.gift-side{bottom:14px;width:clamp(66px,20vw,78px);height:clamp(56px,17vw,66px)}
+.gift-osman{left:clamp(8px,5vw,20px)}
+.gift-irmak{right:clamp(8px,5vw,20px)}
+.gift-buse{left:50%;bottom:6px;width:clamp(88px,26vw,106px);height:clamp(74px,21vw,86px);transform:translateX(-50%);z-index:4}
+.gift-buse:before{content:'';position:absolute;left:50%;top:50%;width:142px;height:118px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f4d3b868 0%,#e9c3a218 48%,transparent 72%);pointer-events:none;animation:busePulse 2.8s ease-in-out infinite}
+@keyframes busePulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.gift-base{position:absolute;left:5%;right:5%;bottom:0;height:72%;border-radius:4px;overflow:hidden;box-shadow:0 12px 22px #4936252c,0 2px 4px #49362520,inset 0 -5px 10px #00000014,inset 1px 0 0 #ffffff33}
+.gift-base:after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#ffffff26 0%,transparent 42%,transparent 70%,#00000010 100%);pointer-events:none}
+.gift-lid{position:absolute;left:0;right:0;top:12%;height:27%;border-radius:4px;box-shadow:0 5px 10px #3a2a1c26,inset 0 1px 0 #ffffff55;transform-origin:right bottom;transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .65s ease .22s;z-index:2}
+.gift-rib-v{position:absolute;top:0;bottom:0;left:50%;width:10px;transform:translateX(-50%);box-shadow:inset 1px 0 0 #ffffff55,inset -1px 0 0 #00000018}
+.gift-rib-h{position:absolute;left:0;right:0;top:46%;height:8px;transform:translateY(-50%);opacity:.9;box-shadow:inset 0 1px 0 #ffffff44,inset 0 -1px 0 #00000014}
+.gift-bow{position:absolute;left:50%;top:-12px;width:34px;height:16px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 2px 3px #3a2a1c26)}
+.gift-bow:before,.gift-bow:after{content:'';position:absolute;top:2px;width:15px;height:11px;border-radius:55% 45% 15% 55%;border:2.4px solid currentColor;background:linear-gradient(145deg,#ffffff33,transparent)}
+.gift-bow:before{left:1px;transform:rotate(-18deg)}
+.gift-bow:after{right:1px;border-radius:45% 55% 55% 15%;transform:rotate(18deg)}
+.gift-knot{position:absolute;left:50%;top:6px;width:7px;height:7px;transform:translateX(-50%);border-radius:2px;background:currentColor;box-shadow:0 1px 2px #00000022}
+/* Realistic hanging kraft gift tags tied with twine */
+.gift-hang{position:absolute;left:50%;top:11%;width:0;height:0;z-index:5;transform-origin:top center;pointer-events:none;filter:drop-shadow(0 4px 6px #3a291b38)}
+.gift-osman .gift-hang{margin-left:8px;animation:tagSwayA 4.2s ease-in-out infinite}
+.gift-irmak .gift-hang{margin-left:-8px;animation:tagSwayB 4.6s ease-in-out -.8s infinite}
+.gift-buse .gift-hang{margin-left:10px;animation:tagSwayC 3.8s ease-in-out -.3s infinite}
+@keyframes tagSwayA{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(3deg)}}
+@keyframes tagSwayB{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-2deg)}}
+@keyframes tagSwayC{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}
+.gift-string{position:absolute;left:-0.6px;top:0;width:1.2px;height:18px;background:linear-gradient(180deg,#b79468,#d6b990);transform-origin:top center}
+.gift-tag{position:absolute;left:0;top:15px;transform:translateX(-50%);padding:6px 9px 5px;min-width:44px;border-radius:2px 2px 3px 3px;background:linear-gradient(170deg,#fffdf8,#f3e7d8);color:#463930;font:italic 11.5px/1 Georgia,'Times New Roman',serif;letter-spacing:.02em;white-space:nowrap;box-shadow:inset 0 0 0 1px #d3bba1;clip-path:polygon(14% 0,86% 0,100% 24%,100% 100%,0 100%,0 24%)}
+.gift-tag:before{content:'';position:absolute;left:50%;top:2.5px;width:4px;height:4px;transform:translateX(-50%);border-radius:50%;background:#b99a72;box-shadow:inset 0 1px 1px #4b392688}
+.gift-tag span{display:block;margin-top:3px}
+.gift-buse .gift-string{height:20px;background:linear-gradient(180deg,#b58958,#e0c28c)}
+.gift-buse .gift-tag{top:17px;padding:7px 11px 6px;background:linear-gradient(170deg,#fffef9,#f7eadc);color:#7c473b;font-size:12.5px;font-weight:700;box-shadow:inset 0 0 0 1px #d4ab9c}
+.gift-buse .gift-tag:before{background:#b77d70}
+.gift-osman .gift-base{background:linear-gradient(155deg,#71887b,#4f6358)}
+.gift-osman .gift-lid{background:linear-gradient(180deg,#82998c,#5f7569)}
+.gift-osman .gift-rib-v,.gift-osman .gift-rib-h{background:linear-gradient(90deg,#efe2d2,#dcc9b3)}
+.gift-osman .gift-bow{color:#e6d5c1}
+.gift-irmak .gift-base{background:linear-gradient(155deg,#d1a79c,#aa7d71)}
+.gift-irmak .gift-lid{background:linear-gradient(180deg,#dfb7ac,#be9084)}
+.gift-irmak .gift-rib-v,.gift-irmak .gift-rib-h{background:linear-gradient(90deg,#fbf2e8,#e7d6c5)}
+.gift-irmak .gift-bow{color:#f4e8dc}
+.gift-buse .gift-base{background:linear-gradient(155deg,#f8ece0,#dfcab5)}
+.gift-buse .gift-lid{background:linear-gradient(180deg,#fff8f0,#e9d4bf)}
+.gift-buse .gift-rib-v,.gift-buse .gift-rib-h{background:linear-gradient(90deg,#c88b7d,#a76759)}
+.gift-buse .gift-bow{color:#b77d70}
+.gift-buse .gift-rib-v{width:12px}
+.gift-btn.shake{animation:giftShake .42s ease}
+@keyframes giftShake{0%,100%{transform:rotate(0)}22%{transform:rotate(-6deg)}44%{transform:rotate(6deg)}66%{transform:rotate(-4deg)}84%{transform:rotate(3deg)}}
+.box-glow{position:absolute;left:50%;bottom:32px;width:130px;height:130px;transform:translateX(-50%) scale(.4);border-radius:50%;background:radial-gradient(circle,#fff2d4dd 0%,#f6cfa666 42%,transparent 72%);opacity:0;pointer-events:none;z-index:5;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+.ny-stage.unwrapped .box-glow{opacity:1;transform:translateX(-50%) scale(1.45)}
+.gift-sparks{position:absolute;left:50%;bottom:48px;width:0;height:0;pointer-events:none;z-index:6}
+.gift-sparks b{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0}
+.gift-sparks b:nth-child(2n){background:#dfa092;width:5px;height:5px}
+.ny-stage.unwrapped .ny-tree{opacity:.22;transform:translateX(-50%) scale(.95);filter:blur(1.4px)}
+.ny-stage.unwrapped .ny-halo{opacity:1}
+.ny-stage.unwrapped .ny-floor,.ny-stage.unwrapped .ny-decor{opacity:.35}
+.ny-stage.unwrapped .gift-side{opacity:.14;pointer-events:none;transform:scale(.93)}
+.ny-stage.unwrapped .gift-buse{pointer-events:none}
+.ny-stage.unwrapped .gift-buse:before{opacity:0;animation:none}
+.ny-stage.unwrapped .gift-buse .gift-lid{transform:translate3d(52px,-76px,0) rotate(28deg);opacity:0}
+.ny-stage.unwrapped .gift-buse .gift-hang{opacity:0;transition:opacity .35s ease}
+.ny-stage.unwrapped .gift-buse .gift-base{opacity:.38;transform:translateY(6px);transition:opacity .7s ease .2s,transform .7s ease .2s}
+.ny-stage.unwrapped .gift-sparks b:nth-child(1){animation:gSpark1 1.1s ease-out .08s forwards}
+.ny-stage.unwrapped .gift-sparks b:nth-child(2){animation:gSpark2 1.1s ease-out .12s forwards}
+.ny-stage.unwrapped .gift-sparks b:nth-child(3){animation:gSpark3 1.1s ease-out .1s forwards}
+.ny-stage.unwrapped .gift-sparks b:nth-child(4){animation:gSpark4 1.1s ease-out .16s forwards}
+.ny-stage.unwrapped .gift-sparks b:nth-child(5){animation:gSpark5 1.1s ease-out .14s forwards}
+.ny-stage.unwrapped .gift-sparks b:nth-child(6){animation:gSpark6 1.1s ease-out .18s forwards}
+@keyframes gSpark1{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(-56px,-112px) scale(.85)}}
+@keyframes gSpark2{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(54px,-118px) scale(.9)}}
+@keyframes gSpark3{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(-20px,-138px) scale(.75)}}
+@keyframes gSpark4{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(26px,-132px) scale(.8)}}
+@keyframes gSpark5{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(-82px,-64px) scale(.65)}}
+@keyframes gSpark6{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(80px,-70px) scale(.7)}}
+.ny-stage .env-wrap{position:absolute;left:50%;bottom:40px;margin:0;z-index:7;opacity:0;pointer-events:none;transform:translate(-50%,26px) scale(.32);transition:transform .95s cubic-bezier(.22,1,.36,1) .18s,opacity .55s ease .18s}
+.ny-stage.unwrapped .env-wrap{opacity:1;pointer-events:auto;transform:translate(-50%,-42px) scale(1)}
+.ny-stage.unwrapped .env-wrap:active{transform:translate(-50%,-42px) scale(.97)}
+@media(hover:hover){.ny-stage.unwrapped .env-wrap:not(.open):hover{transform:translate(-50%,-46px) scale(1.01)}}
+.gift-reply{min-height:19px;font:italic 13px/1.45 Georgia,'Times New Roman',serif;color:var(--rose);margin:2px auto 4px;opacity:0;transition:opacity .3s ease}
+.gift-reply.show{opacity:1}
+#p0 .env-hint{margin:2px auto 8px;font-size:11px;letter-spacing:.13em}
+#p0 .env-meta{margin:0 auto 14px;font-size:11px;letter-spacing:.14em}
+#p0 h1{font-size:clamp(25px,6.6vw,38px);line-height:1.18;margin:0 auto 10px;max-width:390px}
+#p0 p{font-size:clamp(14.5px,3.9vw,16px);line-height:1.65;max-width:350px;margin:6px auto}
+#p0 .small{margin-top:12px!important}
+@media(max-width:480px){
+ .page{padding:20px 16px calc(22px + env(safe-area-inset-bottom))}
+ .kicker{font-size:10px;letter-spacing:.18em;margin-bottom:10px}
+ h1{font-size:clamp(24px,6.5vw,34px);line-height:1.2;margin-bottom:12px}
+ p{font-size:15px;line-height:1.66;max-width:330px}
+ .caption{font-size:15.5px;line-height:1.56;min-height:48px}
+ .ny-stage{width:min(100%,328px);height:264px}
+ .ny-tree{width:236px;bottom:22px}
+ .ny-stage.unwrapped .env-wrap{transform:translate(-50%,-28px) scale(.94)}
+ .ny-stage.unwrapped .env-wrap:active{transform:translate(-50%,-28px) scale(.91)}
+ .gift-tag{font-size:10.5px;padding:5px 7px 4px}
+ .gift-buse .gift-tag{font-size:11.5px;padding:6px 9px 5px}
+ .btn{padding:12px 20px;min-height:46px;font-size:15px}
+ .stage{height:min(54vh,88vw,440px);margin:14px auto 12px}
+ .chapter-flash{padding:24px 18px}
+ .chapter-title{font-size:24px}
+ .chapter-line{font-size:14.5px}
+}
 </style>
 <script>window.__js=1;window.addEventListener('error',function(e){if(window.console)console.error('Uygulama hatası:',e.message,e.lineno)});</script>
 </head>
@@ -166,22 +297,106 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
  </svg>
 </button>
 
-<section class="page active" id="p0"><div class="inner">
+<section class="page active" id="p0">
+ <div class="ny-snow" id="nySnow" aria-hidden="true"></div>
+ <div class="inner">
  <div class="kicker">Hatay’dan Çanakkale’ye</div>
- <div class="env-wrap" id="envelope" role="button" tabindex="0" aria-label="Mektubu aç" onclick="openEnvelope()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEnvelope()}">
-  <div class="env-back"></div>
-  <div class="env-letter"><span>✦</span><i></i><i class="short"></i></div>
-  <div class="env-pocket"></div>
-  <div class="env-bottom"></div>
-  <div class="env-flap"></div>
-  <div class="seal">✦</div>
-  <div class="env-sparks"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+ <div class="ny-stage" id="nyStage">
+  <div class="ny-halo" aria-hidden="true"></div>
+  <svg class="ny-tree" viewBox="0 0 300 250" aria-hidden="true">
+   <defs>
+    <linearGradient id="pGrad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#658071"/><stop offset="55%" stop-color="#465e51"/><stop offset="100%" stop-color="#32453a"/></linearGradient>
+    <linearGradient id="pGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#597365"/><stop offset="55%" stop-color="#3c5246"/><stop offset="100%" stop-color="#2b3c32"/></linearGradient>
+    <linearGradient id="pGrad3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4e6759"/><stop offset="60%" stop-color="#33473c"/><stop offset="100%" stop-color="#23332b"/></linearGradient>
+    <linearGradient id="pGrad4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#435b4e"/><stop offset="100%" stop-color="#1e2c25"/></linearGradient>
+    <radialGradient id="starAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff0ca" stop-opacity=".95"/><stop offset="55%" stop-color="#e8c582" stop-opacity=".32"/><stop offset="100%" stop-color="#e5bf78" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orbGold" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff0cc"/><stop offset="55%" stop-color="#dfc082"/><stop offset="100%" stop-color="#a88446"/></radialGradient>
+    <radialGradient id="orbRose" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f5d2c8"/><stop offset="55%" stop-color="#c98c7e"/><stop offset="100%" stop-color="#945f53"/></radialGradient>
+    <radialGradient id="orbPearl" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fffdf9"/><stop offset="65%" stop-color="#eadfd2"/><stop offset="100%" stop-color="#c6b4a1"/></radialGradient>
+   </defs>
+   <circle class="star-glow" cx="150" cy="26" r="26" fill="url(#starAura)"/>
+   <ellipse cx="150" cy="236" rx="66" ry="8" fill="#e8dac8" opacity=".75"/>
+   <rect x="138" y="208" width="24" height="30" rx="3" fill="#795e49"/>
+   <rect x="138" y="208" width="9" height="30" rx="2" fill="#91735c" opacity=".52"/>
+   <path d="M150 132 C112 168 74 196 42 214 C86 226 214 226 258 214 C226 196 188 168 150 132Z" fill="url(#pGrad4)"/>
+   <path d="M46 213 C74 220 112 223 150 223 C188 223 226 220 254 213" fill="none" stroke="#f7efe5" stroke-width="1.6" opacity=".32" stroke-linecap="round"/>
+   <path d="M150 104 C118 138 86 164 58 180 C96 192 204 192 242 180 C214 164 182 138 150 104Z" fill="url(#pGrad3)"/>
+   <path d="M62 179 C98 187 124 190 150 190 C176 190 202 187 238 179" fill="none" stroke="#f7efe5" stroke-width="1.5" opacity=".3" stroke-linecap="round"/>
+   <path d="M150 76 C122 108 98 130 76 146 C108 156 192 156 224 146 C202 130 178 108 150 76Z" fill="url(#pGrad2)"/>
+   <path d="M80 145 C110 152 130 154 150 154 C170 154 190 152 220 145" fill="none" stroke="#f7efe5" stroke-width="1.4" opacity=".28" stroke-linecap="round"/>
+   <path d="M150 50 C128 78 110 98 92 112 C118 120 182 120 208 112 C190 98 172 78 150 50Z" fill="url(#pGrad1)"/>
+   <path d="M150 32 C137 54 124 70 112 82 C128 88 172 88 188 82 C176 70 163 54 150 32Z" fill="url(#pGrad1)"/>
+   <path d="M114 78 Q150 92 186 76" fill="none" stroke="#ebd09a" stroke-width="1.4" stroke-dasharray="2 3.4" opacity=".85" stroke-linecap="round"/>
+   <path d="M94 114 Q150 134 206 110" fill="none" stroke="#ebd09a" stroke-width="1.5" stroke-dasharray="2 3.6" opacity=".82" stroke-linecap="round"/>
+   <path d="M76 148 Q150 172 224 144" fill="none" stroke="#ebd09a" stroke-width="1.55" stroke-dasharray="2 3.8" opacity=".82" stroke-linecap="round"/>
+   <path d="M60 182 Q150 208 240 178" fill="none" stroke="#ebd09a" stroke-width="1.6" stroke-dasharray="2.1 4" opacity=".78" stroke-linecap="round"/>
+   <path d="M46 212 Q150 232 254 208" fill="none" stroke="#e5c384" stroke-width="1.45" stroke-dasharray="2 4.2" opacity=".68" stroke-linecap="round"/>
+   <g>
+    <rect x="126.5" y="78" width="3" height="2.6" rx=".6" fill="#b89558"/><circle cx="128" cy="84" r="4.2" fill="url(#orbRose)"/>
+    <rect x="170.5" y="74" width="3" height="2.6" rx=".6" fill="#b89558"/><circle cx="172" cy="80" r="3.8" fill="url(#orbGold)"/>
+    <rect x="106.5" y="114" width="3" height="2.8" rx=".6" fill="#b89558"/><circle cx="108" cy="121" r="4.6" fill="url(#orbGold)"/>
+    <rect x="149.5" y="120" width="3.2" height="2.8" rx=".6" fill="#b89558"/><circle cx="151" cy="127" r="5" fill="url(#orbRose)"/>
+    <rect x="190.5" y="109" width="3" height="2.6" rx=".6" fill="#b89558"/><circle cx="192" cy="115" r="4.1" fill="url(#orbPearl)"/>
+    <rect x="88.5" y="151" width="3.2" height="2.8" rx=".6" fill="#b89558"/><circle cx="90" cy="158" r="4.9" fill="url(#orbRose)"/>
+    <rect x="128.5" y="159" width="3" height="2.6" rx=".6" fill="#b89558"/><circle cx="130" cy="166" r="4.3" fill="url(#orbPearl)"/>
+    <rect x="171.5" y="157" width="3.2" height="2.8" rx=".6" fill="#b89558"/><circle cx="173" cy="164" r="5.2" fill="url(#orbGold)"/>
+    <rect x="208.5" y="147" width="3" height="2.6" rx=".6" fill="#b89558"/><circle cx="210" cy="154" r="4.2" fill="url(#orbRose)"/>
+    <rect x="74.5" y="188" width="3.2" height="2.8" rx=".6" fill="#b89558"/><circle cx="76" cy="195" r="4.7" fill="url(#orbGold)"/>
+    <rect x="118.5" y="196" width="3.2" height="2.8" rx=".6" fill="#b89558"/><circle cx="120" cy="203" r="5.2" fill="url(#orbRose)"/>
+    <rect x="165.5" y="197" width="3" height="2.6" rx=".6" fill="#b89558"/><circle cx="167" cy="204" r="4.5" fill="url(#orbPearl)"/>
+    <rect x="216.5" y="186" width="3.2" height="2.8" rx=".6" fill="#b89558"/><circle cx="218" cy="193" r="5" fill="url(#orbRose)"/>
+   </g>
+   <circle class="fairy" style="--fd:3.3s;--fdel:.1s" cx="150" cy="62" r="2.6" fill="#fff3d4"/>
+   <circle class="fairy" style="--fd:4.1s;--fdel:.9s" cx="122" cy="102" r="2.3" fill="#ffeab8"/>
+   <circle class="fairy" style="--fd:3.7s;--fdel:.5s" cx="178" cy="98" r="2.4" fill="#fff3d4"/>
+   <circle class="fairy" style="--fd:4.6s;--fdel:1.3s" cx="104" cy="140" r="2.5" fill="#fff3d4"/>
+   <circle class="fairy" style="--fd:3.2s;--fdel:.4s" cx="156" cy="146" r="2.4" fill="#ffeab8"/>
+   <circle class="fairy" style="--fd:4.4s;--fdel:1.7s" cx="200" cy="138" r="2.5" fill="#fff3d4"/>
+   <circle class="fairy" style="--fd:3.9s;--fdel:.8s" cx="96" cy="178" r="2.5" fill="#ffeab8"/>
+   <circle class="fairy" style="--fd:4.8s;--fdel:.2s" cx="152" cy="184" r="2.3" fill="#fff3d4"/>
+   <circle class="fairy" style="--fd:3.5s;--fdel:1.1s" cx="202" cy="176" r="2.5" fill="#ffeab8"/>
+   <circle class="fairy" style="--fd:4.3s;--fdel:.6s" cx="138" cy="214" r="2.2" fill="#fff3d4"/>
+   <circle class="fairy" style="--fd:3.8s;--fdel:1.5s" cx="186" cy="212" r="2.4" fill="#ffeab8"/>
+   <path d="M150 9 L154 21.5 L166.5 26 L154 30.5 L150 43 L146 30.5 L133.5 26 L146 21.5Z" fill="#ebd092"/>
+   <path d="M150 15 L152.2 23.2 L160 26 L152.2 28.8 L150 37 L147.8 28.8 L140 26 L147.8 23.2Z" fill="#fff6df" opacity=".75"/>
+  </svg>
+  <div class="ny-floor" aria-hidden="true"></div>
+  <span class="ny-decor d1" aria-hidden="true"></span>
+  <span class="ny-decor d2" aria-hidden="true"></span>
+  <span class="ny-decor d3" aria-hidden="true"></span>
+  <button type="button" class="gift-btn gift-side gift-osman" aria-label="Osman’ın hediyesi" onclick="tapGift('osman')">
+   <span class="gift-base"><span class="gift-rib-v"></span><span class="gift-rib-h"></span></span>
+   <span class="gift-lid"><span class="gift-rib-v"></span><span class="gift-bow"><span class="gift-knot"></span></span></span>
+   <span class="gift-hang" aria-hidden="true"><span class="gift-string"></span><span class="gift-tag"><span>Osman</span></span></span>
+  </button>
+  <button type="button" class="gift-btn gift-buse" aria-label="Buse’nin hediyesini aç" onclick="tapGift('buse')">
+   <span class="gift-base"><span class="gift-rib-v"></span><span class="gift-rib-h"></span></span>
+   <span class="gift-lid"><span class="gift-rib-v"></span><span class="gift-bow"><span class="gift-knot"></span></span></span>
+   <span class="gift-hang" aria-hidden="true"><span class="gift-string"></span><span class="gift-tag"><span>Buse</span></span></span>
+  </button>
+  <button type="button" class="gift-btn gift-side gift-irmak" aria-label="Irmak’ın hediyesi" onclick="tapGift('irmak')">
+   <span class="gift-base"><span class="gift-rib-v"></span><span class="gift-rib-h"></span></span>
+   <span class="gift-lid"><span class="gift-rib-v"></span><span class="gift-bow"><span class="gift-knot"></span></span></span>
+   <span class="gift-hang" aria-hidden="true"><span class="gift-string"></span><span class="gift-tag"><span>Irmak</span></span></span>
+  </button>
+  <div class="box-glow" aria-hidden="true"></div>
+  <div class="gift-sparks" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  <div class="env-wrap" id="envelope" role="button" tabindex="0" aria-label="Mektubu aç" onclick="openEnvelope()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEnvelope()}">
+   <div class="env-back"></div>
+   <div class="env-letter"><span>✦</span><i></i><i class="short"></i></div>
+   <div class="env-pocket"></div>
+   <div class="env-bottom"></div>
+   <div class="env-flap"></div>
+   <div class="seal">✦</div>
+   <div class="env-sparks"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  </div>
  </div>
- <div class="env-hint" id="envHint">Açmak için zarfa dokun</div>
+ <div class="gift-reply" id="giftReply" aria-live="polite"></div>
+ <div class="env-hint" id="envHint">Ağacın altından kendi hediyeni seç</div>
  <div class="env-meta">2 Ocak · Osman &amp; Benden</div>
- <h1 style="font-size:clamp(28px,7vw,42px)">Sana birlikte hazırladığımız<br>bir şey var.</h1>
+ <h1>Sana birlikte hazırladığımız<br>bir şey var.</h1>
  <p>Uzakta olsam da Osman’la bu sürprizi beraber hazırladık.<br>Önce biraz geçmişe gidelim mi?</p>
- <div class="small" style="margin-top:18px">Sakin sakin, acelemiz yok.</div>
+ <div class="small" style="margin-top:14px">Sakin sakin, acelemiz yok.</div>
 </div></section>
 
 <section class="page" id="p1"><div class="inner">
@@ -209,6 +424,13 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
     <div class="back-rule"></div>
     <p class="back-osman" id="backOsman"></p>
    </div>
+  </div>
+  <div class="chapter-flash" id="chapterFlash" onclick="event.stopPropagation();hideChapterFlash()" aria-live="polite">
+   <div class="chapter-kicker" id="chapterKicker"></div>
+   <div class="chapter-title" id="chapterTitle"></div>
+   <div class="chapter-rule"></div>
+   <p class="chapter-line" id="chapterLine"></p>
+   <div class="chapter-skip">Devam etmek için dokun</div>
   </div>
  </div>
  <div class="caption" id="photoCaption">“O zaman sıradan bir gündü belki ama şimdi bakınca ne güzel günlermiş.”</div>
@@ -331,7 +553,7 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
 #bouquetVideo::-webkit-media-controls,#bouquetVideo::-webkit-media-controls-overlay-play-button,#bouquetVideo::-webkit-media-controls-start-playback-button,#bouquetVideo::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
 #bouquetVideo{background:transparent!important}
 </style>
-<script>const PHOTOS=['./assets/media/photo-1.jpg','./assets/media/photo-2.jpg','./assets/media/photo-3.jpg','./assets/media/photo-4.jpg','./assets/media/photo-5.jpg','./assets/media/photo-6.jpg','./assets/media/photo-7.jpg','./assets/media/photo-8.jpg','./assets/media/photo-9.jpg'];const BOUQUET_SRC='./assets/media/bouquet.mp4';</script>
+<script>const PHOTOS=['./assets/media/photo-1.jpg','./assets/media/photo-2.jpg','./assets/media/photo-3.jpg','./assets/media/photo-4.jpg','./assets/media/photo-5.jpg','./assets/media/photo-6.jpg','./assets/media/photo-7.jpg','./assets/media/photo-8.jpg','./assets/media/photo-9.jpg','./assets/media/photo-irmak-1.jpg'];const BOUQUET_SRC='./assets/media/bouquet.mp4';</script>
 <script>
 const pages=[...document.querySelectorAll('.page')];
 let cinemaTimer=null, cinemaRAF=null, envTimer=null, revealTimer=null, envOpening=false, cinemaStarted=false, bouquetURL=null;
@@ -465,6 +687,20 @@ function playSound(name){
   }else if(name==='ending'){
    playTone(ctx,659.25,t,1.4,0.024,'sine');
    playTone(ctx,523.25,t+0.2,1.8,0.028,'sine');
+  }else if(name==='chapter'){
+   playTone(ctx,440,t,0.16,0.036,'triangle');
+   playTone(ctx,587.33,t+0.09,0.22,0.04,'sine');
+   playTone(ctx,783.99,t+0.19,0.4,0.032,'sine');
+  }else if(name==='giftOpen'){
+   playNoise(ctx,t,0.22,1500,1.6,0.045);
+   const notes=[523.25,659.25,783.99,1046.5,1318.5];
+   notes.forEach((f,i)=>{
+    playTone(ctx,f,t+0.08+i*0.075,0.95,0.04,'sine');
+    playTone(ctx,f*1.5,t+0.08+i*0.075,0.4,0.01,'triangle');
+   });
+  }else if(name==='nope'){
+   playTone(ctx,240,t,0.09,0.03,'triangle');
+   playTone(ctx,195,t+0.08,0.12,0.025,'triangle');
   }
  }catch(e){}
 }
@@ -484,8 +720,47 @@ function initPetals(){
  }
 }
 initPetals();
+function initSnow(){
+ const host=document.getElementById('nySnow');
+ if(!host||host.children.length)return;
+ for(let i=0;i<18;i++){
+  const el=document.createElement('i');
+  if(i%3===0)el.className='g';
+  el.style.left=(3+Math.random()*94)+'%';
+  el.style.setProperty('--sd',(7.5+Math.random()*6.5)+'s');
+  el.style.setProperty('--sdel',(Math.random()*6)+'s');
+  el.style.setProperty('--sdx',Math.round((Math.random()*2-1)*38)+'px');
+  host.appendChild(el);
+ }
+}
+initSnow();
+
+let giftOpened=false, giftReplyTimer=null;
+function tapGift(who){
+ if(giftOpened)return;
+ const stage=document.getElementById('nyStage'),reply=document.getElementById('giftReply'),hint=document.getElementById('envHint');
+ if(who==='buse'){
+  giftOpened=true;
+  if(reply){reply.textContent='';reply.classList.remove('show')}
+  if(stage)stage.classList.add('unwrapped');
+  if(hint)hint.textContent='Açmak için zarfa dokun';
+  haptic([16,30,22]);
+  playSound('giftOpen');
+  return;
+ }
+ const btn=document.querySelector('.gift-'+who);
+ if(btn){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake')}
+ if(reply){
+  reply.textContent=who==='osman'?'O Osman’ın, seninki ortada.':'Bu Irmak’ın, seninki ortadaki.';
+  reply.classList.add('show');
+  if(giftReplyTimer)clearTimeout(giftReplyTimer);
+  giftReplyTimer=setTimeout(()=>reply.classList.remove('show'),2000);
+ }
+ haptic(16);
+ playSound('nope');
+}
 function openEnvelope(){
- if(envOpening)return;
+ if(!giftOpened||envOpening)return;
  envOpening=true;
  haptic([18,40,28]);
  playSound('envelope');
@@ -495,17 +770,21 @@ function openEnvelope(){
  envTimer=setTimeout(()=>go(1,true),1250);
 }
 function resetEnvelope(){
- envOpening=false;
+ envOpening=false;giftOpened=false;
  if(envTimer){clearTimeout(envTimer);envTimer=null}
- const env=document.getElementById('envelope'),hint=document.getElementById('envHint');
+ if(giftReplyTimer){clearTimeout(giftReplyTimer);giftReplyTimer=null}
+ const stage=document.getElementById('nyStage'),env=document.getElementById('envelope'),hint=document.getElementById('envHint'),reply=document.getElementById('giftReply');
+ if(stage)stage.classList.remove('unwrapped');
  if(env)env.classList.remove('open');
- if(hint)hint.classList.remove('gone');
+ if(hint){hint.classList.remove('gone');hint.textContent='Ağacın altından kendi hediyeni seç'}
+ if(reply){reply.textContent='';reply.classList.remove('show')}
 }
 function go(n,silent){
  if(cinemaTimer){clearTimeout(cinemaTimer);cinemaTimer=null}
  if(cinemaRAF){cancelAnimationFrame(cinemaRAF);cinemaRAF=null}
  if(envTimer){clearTimeout(envTimer);envTimer=null}
  if(revealTimer){clearTimeout(revealTimer);revealTimer=null}
+ if(n!==2&&typeof hideChapterFlash==='function')hideChapterFlash();
  if(n!==8)stopAmbientMusic();
  const pr=document.getElementById('petalRain');if(pr&&n!==7)pr.classList.remove('go');
  pages.forEach((p,i)=>p.classList.toggle('active',i===n));
@@ -513,26 +792,32 @@ function go(n,silent){
  window.scrollTo(0,0);
  if(!silent)playSound('page');
  if(n===0){resetEnvelope()}
+ if(n===2&&typeof showChapterFlash==='function'&&typeof slides!=='undefined'){
+  const ch=slides[idx].chapter||slides[idx].group;
+  if(!seenChapters.has(ch)){seenChapters.add(ch);showChapterFlash(ch)}
+ }
  if(n===7){
   const r=document.getElementById('revealLine');
   if(r){r.classList.remove('in');revealTimer=setTimeout(()=>{r.classList.add('in');if(pr)pr.classList.add('go');haptic([12,30,12]);playSound('reveal')},1800)}
  }
  if(n===8){resetCinema()}
 }
-const photos=[
- {group:'Sınıf anıları',title:'Kalabalık ama güzel günler',slot:'Toplu fotoğraf 1',caption:'“O zaman sıradan bir gündü belki ama şimdi bakınca ne güzel günlermiş.”'},
- {group:'Sınıf anıları',title:'Bir başka güzel gün',slot:'Toplu fotoğraf 2',caption:'“Şu fotoğrafa bakınca insan ister istemez gülümsüyor.”'},
- {group:'Osman’la anılar',title:'Bu ikili…',slot:'Osman ile fotoğraf 1',caption:'“Bu ikilinin olduğu yerde normal bir gün geçmesi zaten beklenemez. 😂”'},
- {group:'Küçük bir an',title:'Bunu da koyalım dedim',slot:'Buse doğal fotoğraf 1',caption:'“Bunu özellikle koymasam olmazdı. 😂”'},
- {group:'Sınıf anıları',title:'Zaman ne çabuk geçmiş',slot:'Toplu fotoğraf 3',caption:'“Daha o zamanlardan ne anılar biriktirmişiz.”'},
- {group:'Osman’la anılar',title:'Bir fotoğraf daha',slot:'Osman ile fotoğraf 2',caption:'“Bazı anılar anlatılmaz, fotoğrafına bakıp gülünür.”'},
- {group:'Küçük bir an',title:'Tam da böyle',slot:'Buse doğal fotoğraf 2',caption:'“Kameraya yakalanan güzel anlardan biri daha.”'},
- {group:'Sınıf anıları',title:'Güzel zamanlardı',slot:'Toplu fotoğraf 4',caption:'“İyi ki böyle anılar biriktirmişiz.”'},
- {group:'Bir güzel kare',title:'Bu fotoğrafı seviyorum',slot:'Buse güzel fotoğraf 1',caption:'“Bazı fotoğraflar gerçekten güzel bir anı olarak kalıyor.”'},
- {group:'Bir güzel kare',title:'Son bir fotoğraf',slot:'Buse güzel fotoğraf 2',caption:'“Bu fotoğrafın burada olmayı hak ettiğini düşündüm.”'}
+const slides=[
+ /* 1. Sınıf anıları */
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Kalabalık ama güzel günler',src:PHOTOS[0],caption:'“O zaman sıradan bir gündü belki ama şimdi bakınca ne güzel günlermiş.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Bir başka güzel gün',src:PHOTOS[1],caption:'“Şu fotoğrafa bakınca insan ister istemez gülümsüyor.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Güzel zamanlardı',src:PHOTOS[6],caption:'“İyi ki böyle anılar biriktirmişiz.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Zaman ne çabuk geçmiş',src:PHOTOS[8],caption:'“Daha o zamanlardan ne anılar biriktirmişiz.”'},
+ /* 2. Osman’la anılar */
+ {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bu ikili…',src:PHOTOS[2],caption:'“Bu ikilinin olduğu yerde normal bir gün geçmesi zaten beklenemez. 😂”'},
+ {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bir fotoğraf daha',src:PHOTOS[4],caption:'“Bazı anılar anlatılmaz, fotoğrafına bakıp gülünür.”'},
+ /* 3. Irmak’la anılar */
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[9],backDate:'11 Aralık 2025',backNote:'Benim hep iyi ki diyeceğim insan',noteAuthor:'Irmak',authorNote:'“Bu kare hep burada kalsın.”',caption:'“Benim hep iyi ki diyeceğim insan.”'},
+ /* 4. Buse’den tek kareler */
+ {chapter:'Buse’den kareler',group:'Küçük bir an',title:'Bunu da koyalım dedim',src:PHOTOS[3],caption:'“Bunu özellikle koymasam olmazdı. 😂”'},
+ {chapter:'Buse’den kareler',group:'Küçük bir an',title:'Tam da böyle',src:PHOTOS[5],caption:'“Kameraya yakalanan güzel anlardan biri daha.”'},
+ {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'Bu fotoğrafı seviyorum',src:PHOTOS[7],caption:'“Bazı fotoğraflar gerçekten güzel bir anı olarak kalıyor.”'}
 ];
-const order=[0,1,2,3,5,6,7,8,4]; /* 4. metin (Zaman ne çabuk geçmiş) bu sette fotoğraf kalmadığı için kullanılmadı */
-const slides=order.map((o,i)=>Object.assign({},photos[o],{src:PHOTOS[i]}));
 let idx=0;
 const progress=document.getElementById('progress');
 slides.forEach((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',(i+1)+'. fotoğrafa git');if(i===0)dot.className='on';dot.onclick=()=>{if(idx!==i){idx=i;renderPhoto()}};progress.appendChild(dot)});
@@ -548,21 +833,52 @@ function toggleCardFlip(){
  setCardFlip(nextFlip);
  playSound('page');
 }
+const CHAPTER_INTROS={
+ 'Sınıf anıları':{kicker:'Bölüm 1',title:'Sınıf anıları',line:'“Herkesin normal çıkmaya çalışıp başaramadığı o günler…”'},
+ 'Osman’la anılar':{kicker:'Bölüm 2 · Dikkat',title:'Osman’la anılar',line:'“Bundan sonraki karelerde ciddiyet seviyesi hızla düşüyor.”'},
+ 'Irmak’la anılar':{kicker:'Bölüm 3 · Ses açılmasın mı?',title:'Irmak’la anılar',line:'“Enerji birden ikiye katlandı — bu ikilinin baş başa sahnesi başlıyor.”'},
+ 'Buse’den kareler':{kicker:'Son bölüm',title:'Sadece sen',line:'“Tamam tamam, şimdi sıra senin tek karelerinde.”'}
+};
+let seenChapters=new Set(), chapterTimer=null;
+function hideChapterFlash(){
+ if(chapterTimer){clearTimeout(chapterTimer);chapterTimer=null}
+ const cf=document.getElementById('chapterFlash');
+ if(cf)cf.classList.remove('show');
+}
+function showChapterFlash(group){
+ const info=CHAPTER_INTROS[group];
+ if(!info)return;
+ const cf=document.getElementById('chapterFlash');
+ if(!cf)return;
+ document.getElementById('chapterKicker').textContent=info.kicker;
+ document.getElementById('chapterTitle').textContent=info.title;
+ document.getElementById('chapterLine').textContent=info.line;
+ cf.classList.add('show');
+ playSound('chapter');
+ haptic(10);
+ if(chapterTimer)clearTimeout(chapterTimer);
+ chapterTimer=setTimeout(hideChapterFlash,3500);
+}
 function renderPhoto(first){
  const p=slides[idx],st=document.getElementById('stage'),cap=document.getElementById('photoCaption');
  setCardFlip(false);
- document.getElementById('photoKicker').textContent=p.group;
+ const ch=p.chapter||p.group;
+ const showIntro=!first&&!seenChapters.has(ch);
+ if(showIntro)seenChapters.add(ch);
+ document.getElementById('photoKicker').textContent=p.group+(p.backDate?' · '+p.backDate:'');
  document.getElementById('photoTitle').textContent=p.title;
  document.getElementById('backKicker').textContent=(p.backDate?p.backDate+' · ':'')+p.group;
  document.getElementById('backNote').textContent=p.backNote||p.caption;
  const osmanEl=document.getElementById('backOsman');
- if(osmanEl){osmanEl.textContent='';const lbl=document.createElement('strong');lbl.textContent='Osman: ';osmanEl.appendChild(lbl);osmanEl.appendChild(document.createTextNode(p.osmanNote||'“Bu kareyi albümde görünce yine güldüm.”'))}
+ const author=p.noteAuthor||(p.group&&p.group.indexOf('Irmak')!==-1?'Irmak':'Osman');
+ const defaultNote=author==='Irmak'?'“Buse’yle bu anı koymasak gerçekten ayıp olurdu.”':'“Bu kareyi albümde görünce yine güldüm.”';
+ if(osmanEl){osmanEl.textContent='';const lbl=document.createElement('strong');lbl.textContent=author+': ';osmanEl.appendChild(lbl);osmanEl.appendChild(document.createTextNode(p.authorNote||p.osmanNote||defaultNote))}
  cap.classList.add('out');
  st.classList.add('swap');
  const fg=document.getElementById('fgImg'),bg=document.getElementById('bgImg');
  fg.src=p.src;bg.src=p.src;
  if(idx<slides.length-1){const pre=new Image();pre.src=slides[idx+1].src}
- if(!first)playSound('page');
+ if(showIntro){showChapterFlash(ch)}else{hideChapterFlash();if(!first)playSound('page')}
  setTimeout(()=>{st.classList.remove('swap');fg.style.animation='none';void fg.offsetWidth;fg.style.animation='';cap.textContent=p.caption;cap.classList.remove('out')},first?0:60);
  document.getElementById('photoNumber').textContent=String(idx+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
  [...progress.children].forEach((d,i)=>d.classList.toggle('on',i===idx));
