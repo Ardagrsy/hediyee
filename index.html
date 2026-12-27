@@ -878,20 +878,21 @@ function go(n,silent){
 }
 const slides=[
  /* 1. Sınıf anıları */
- {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Kalabalık ama güzel günler',src:PHOTOS[0],caption:'“O zaman sıradan bir gündü belki ama şimdi bakınca ne güzel günlermiş.”'},
- {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Bir başka güzel gün',src:PHOTOS[1],caption:'“Şu fotoğrafa bakınca insan ister istemez gülümsüyor.”'},
- {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Zaman ne çabuk geçmiş',src:PHOTOS[8],caption:'“Daha o zamanlardan ne anılar biriktirmişiz.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Kalabalık ama güzel günler',src:PHOTOS[0],backDate:'11 Haziran',caption:'“O zaman sıradan bir gündü belki ama şimdi bakınca ne güzel günlermiş.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Bir başka güzel gün',src:PHOTOS[1],backDate:'25 Haziran',caption:'“Şu fotoğrafa bakınca insan ister istemez gülümsüyor.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Zaman ne çabuk geçmiş',src:PHOTOS[8],backDate:'11 Haziran',caption:'“Daha o zamanlardan ne anılar biriktirmişiz.”'},
  /* 2. Osman’la anılar */
  {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bu ikili…',src:PHOTOS[2],noteAuthor:'Osman',caption:'“Bu ikilinin olduğu yerde normal bir gün geçmesi zaten beklenemez. 😂”'},
  {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bir fotoğraf daha',src:PHOTOS[4],noteAuthor:'Osman',caption:'“Bazı anılar anlatılmaz, fotoğrafına bakıp gülünür.”'},
  /* 3. Irmak’la anılar */
  {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[9],backDate:'11 Aralık 2025',backNote:'“Benim hep iyi ki diyeceğim insan”',noteAuthor:'Irmak',caption:'“Benim hep iyi ki diyeceğim insan”'},
- {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Osman, Irmak & Buse',src:PHOTOS[10],backDate:'24 Aralık',backNote:'“Hep böyle gülmemiz dileğiyle iyikiler 😜”',noteAuthor:'Irmak',caption:'“Hep böyle gülmemiz dileğiyle iyikiler 😜”'},
- {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[11],backDate:'3 Mart',backNote:'“Biriktirdiğimiz güzelliklere”',noteAuthor:'Irmak',caption:'“Biriktirdiğimiz güzelliklere”'},
- {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Osman, Irmak & Buse',src:PHOTOS[12],backDate:'9 Mart',backNote:'“Marjinal insanlar sushi yemeye giderken 🙌”',noteAuthor:'Irmak',caption:'“Marjinal insanlar sushi yemeye giderken 🙌”'},
  {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[13],backDate:'12 Eylül',backNote:'“Benim bir tanem”',noteAuthor:'Irmak',caption:'“Benim bir tanem”'},
  {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[14],backDate:'9 Haziran',backNote:'“Giyinme kabinine beraber girdiğimiz bacıyla yeahh 😜😜😜”',noteAuthor:'Irmak',caption:'“Giyinme kabinine beraber girdiğimiz bacıyla yeahh 😜😜😜”'},
- /* 4. Buse’den tek kareler */
+ /* 4. Osman, Irmak & Buse */
+ {chapter:'Osman, Irmak & Buse',group:'Osman, Irmak & Buse',title:'Osman, Irmak & Buse',src:PHOTOS[10],backDate:'24 Aralık',backNote:'“Hep böyle gülmemiz dileğiyle iyikiler 😜”',noteAuthor:'Irmak',caption:'“Hep böyle gülmemiz dileğiyle iyikiler 😜”'},
+ {chapter:'Osman, Irmak & Buse',group:'Osman, Irmak & Buse',title:'Osman, Irmak & Buse',src:PHOTOS[11],backDate:'3 Mart',backNote:'“Biriktirdiğimiz güzelliklere”',noteAuthor:'Irmak',caption:'“Biriktirdiğimiz güzelliklere”'},
+ {chapter:'Osman, Irmak & Buse',group:'Osman, Irmak & Buse',title:'Osman, Irmak & Buse',src:PHOTOS[12],backDate:'9 Mart',backNote:'“Marjinal insanlar sushi yemeye giderken 🙌”',noteAuthor:'Irmak',caption:'“Marjinal insanlar sushi yemeye giderken 🙌”'},
+ /* 5. Buse’den tek kareler */
  {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'Güzel zamanlardı',src:PHOTOS[6],caption:'“İyi ki böyle anılar biriktirmişiz.”'},
  {chapter:'Buse’den kareler',group:'Küçük bir an',title:'Bunu da koyalım dedim',src:PHOTOS[3],caption:'“Bunu özellikle koymasam olmazdı. 😂”'},
  {chapter:'Buse’den kareler',group:'Küçük bir an',title:'Tam da böyle',src:PHOTOS[5],caption:'“Kameraya yakalanan güzel anlardan biri daha.”'},
@@ -916,6 +917,7 @@ const CHAPTER_INTROS={
  'Sınıf anıları':{kicker:'Bölüm 1',title:'Sınıf anıları',line:'“Herkesin normal çıkmaya çalışıp başaramadığı o günler…”'},
  'Osman’la anılar':{kicker:'Bölüm 2 · Dikkat',title:'Osman’la anılar',line:'“Bundan sonraki karelerde ciddiyet seviyesi hızla düşüyor.”'},
  'Irmak’la anılar':{kicker:'Bölüm 3 · Ses açılmasın mı?',title:'Irmak’la anılar',line:'“Enerji birden ikiye katlandı — bu ikilinin baş başa sahnesi başlıyor.”'},
+ 'Osman, Irmak & Buse':{kicker:'Bölüm 4 · Üçlü ekip',title:'Osman, Irmak & Buse',line:'“Bu üçlü bir araya gelince ortada sakin bir an kalmıyor.”'},
  'Buse’den kareler':{kicker:'Son bölüm',title:'Sadece sen',line:'“Tamam tamam, şimdi sıra senin tek karelerinde.”'}
 };
 let seenChapters=new Set(), chapterTimer=null;
