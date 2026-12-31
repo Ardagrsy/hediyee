@@ -116,6 +116,11 @@ html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparen
 .slide-deck{position:absolute;inset:0;z-index:1}
 .slide-item{position:absolute;inset:0;display:none}
 .slide-item.is-active{display:block;animation:slideIn .38s ease both}
+.slide-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;text-align:center;background:linear-gradient(155deg,#faf3ea 0%,#f0e4d6 100%);color:#6b5b4e}
+.slide-empty-frame{width:100%;height:100%;border:1.5px dashed #c8b099;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;background:rgba(255,250,244,.52)}
+.slide-empty-mark{font-size:18px;color:var(--rose);opacity:.9}
+.slide-empty-title{font:600 12px/1.35 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#5a4b40}
+.slide-empty-sub{font:italic 14.5px/1.5 Georgia,"Times New Roman",serif;color:#827062}
 @keyframes slideIn{from{opacity:0}to{opacity:1}}
 .stage img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .stage .bg{object-fit:cover;filter:blur(22px) brightness(.62) saturate(1.1);transform:scale(1.25)}
@@ -129,6 +134,26 @@ html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparen
 .sound-btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .sound-btn svg{width:19px;height:19px;display:block}
 body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f4e7dd}
+body.on-album .sound-btn{opacity:0;pointer-events:none}
+.vinyl-btn{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:41;width:54px;height:48px;padding:0;border-radius:14px;border:1px solid #c9ad9188;background:linear-gradient(155deg,#fffaf4ee,#efe3d4e8);box-shadow:0 6px 18px rgba(82,62,42,.18),inset 0 1px 0 rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:visible;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,box-shadow .2s ease}
+.vinyl-btn:active{transform:scale(.95)}
+.vinyl-disc{position:relative;width:36px;height:36px;border-radius:50%;transform-origin:center;background:
+ radial-gradient(circle,#fffaf4 0 2.5px,#b98377 2.6px 8.5px,#e7ccb8 8.6px 9.6px,#1c1716 9.7px 100%);
+ box-shadow:0 2px 6px rgba(24,16,12,.38),inset 0 0 0 1px rgba(255,255,255,.08);
+ animation:vinylSpin 4.2s linear infinite;animation-play-state:paused}
+.vinyl-disc::before{content:'';position:absolute;inset:2px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 1.4px,rgba(255,255,255,.09) 1.5px 2px);mask:radial-gradient(circle,transparent 0 9.5px,#000 9.6px 100%);-webkit-mask:radial-gradient(circle,transparent 0 9.5px,#000 9.6px 100%);pointer-events:none}
+.vinyl-disc::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 35deg,transparent 0 32deg,rgba(255,255,255,.26) 44deg,transparent 64deg,transparent 212deg,rgba(255,255,255,.2) 224deg,transparent 244deg);mask:radial-gradient(circle,transparent 0 9.5px,#000 9.6px 100%);-webkit-mask:radial-gradient(circle,transparent 0 9.5px,#000 9.6px 100%);pointer-events:none}
+.vinyl-arm{position:absolute;top:6px;right:6px;width:19px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,#c8a26a,#8a6636);box-shadow:0 1px 2px rgba(0,0,0,.28);transform-origin:17px 1.25px;transform:rotate(-56deg);transition:transform .45s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
+.vinyl-arm::before{content:'';position:absolute;right:-1.5px;top:-2.2px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2ddb0,#a88045);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.vinyl-arm::after{content:'';position:absolute;left:-1px;top:-.5px;width:4.5px;height:3.8px;border-radius:1px;background:#3a2b22}
+.vinyl-btn.playing .vinyl-disc{animation-play-state:running}
+.vinyl-btn.playing .vinyl-arm{transform:rotate(-16deg)}
+.vinyl-btn .vnote{position:absolute;font:600 10px/1 Arial,sans-serif;color:#a06f64;pointer-events:none;opacity:0}
+.vinyl-btn.playing .vnote.n1{left:4px;top:-2px;animation:vNote 2.6s ease-in-out infinite}
+.vinyl-btn.playing .vnote.n2{left:14px;top:-6px;font-size:9px;color:#b8915c;animation:vNote 2.6s ease-in-out 1.25s infinite}
+@keyframes vinylSpin{to{transform:rotate(360deg)}}
+@keyframes vNote{0%{opacity:0;transform:translate(0,4px) scale(.8) rotate(-8deg)}25%{opacity:.9}75%{opacity:.7}100%{opacity:0;transform:translate(-5px,-18px) scale(1.08) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.vinyl-disc,.vinyl-btn .vnote{animation:none!important}}
 .sound-btn.muted .snd-wave{display:none}
 .sound-btn:not(.muted) .snd-off{display:none}
 .env-meta{font:11px Arial,sans-serif;letter-spacing:.14em;color:var(--muted);margin:-10px auto 22px}
@@ -179,12 +204,35 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
 .chapter-rule{width:40px;height:1px;background:#dccab6;margin:0 auto 14px}
 .chapter-line{font-size:16px;font-style:italic;line-height:1.65;color:#65594f;margin:0 auto;max-width:290px;text-wrap:balance}
 .chapter-skip{font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px;opacity:.75}
+.chapter-note-btn{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:40;height:44px;padding:0 14px 0 11px;border-radius:999px;border:1px solid #c9ad9166;background:#fffaf4cc;color:#51463d;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 Arial,sans-serif;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px #59452d14;transition:background .2s ease,border-color .2s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
+.chapter-note-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.chapter-note-btn:active{transform:scale(.96)}
 #photoTitle{font-size:clamp(24px,6vw,34px);line-height:1.2;min-height:1.2em;margin-bottom:16px}
-.ny-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.ny-snow i{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#fff9f0;box-shadow:0 0 6px #ecd2a288;opacity:0;animation:nySnow var(--sd,9s) linear var(--sdel,0s) infinite}
-.ny-snow i.g{width:3px;height:3px;background:#e5c384;box-shadow:0 0 8px #e5c38499}
-@keyframes nySnow{0%{opacity:0;transform:translate3d(0,0,0)}14%{opacity:.65}82%{opacity:.48}100%{opacity:0;transform:translate3d(var(--sdx,22px),102vh,0)}}
-#p0{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#fbf4ea 0%,#f4eee6 58%,#ede4d8 100%)}
+.ny-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.ny-snow i{position:absolute;top:-16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff 0%,#f7f4ef 62%,rgba(232,223,212,.85) 100%);box-shadow:0 1px 4px rgba(105,88,72,.26),0 0 6px rgba(255,255,255,.85);opacity:0;will-change:transform,opacity;animation:nySnow var(--sd,10s) linear var(--sdel,0s) infinite}
+.ny-snow i.s{width:var(--sz,3.5px);height:var(--sz,3.5px);background:rgba(255,252,248,.92);box-shadow:0 0 4px rgba(132,114,96,.28)}
+.ny-snow i.m{width:var(--sz,5.5px);height:var(--sz,5.5px)}
+.ny-snow i.l{width:var(--sz,8.5px);height:var(--sz,8.5px);filter:blur(.35px);box-shadow:0 1px 6px rgba(102,84,68,.22),0 0 10px rgba(255,255,255,.9)}
+.ny-snow i.g{width:var(--sz,3.5px);height:var(--sz,3.5px);background:radial-gradient(circle,#fff4d2 0%,#dfba72 72%,rgba(223,186,114,0) 100%);box-shadow:0 0 8px rgba(214,173,96,.55)}
+.ny-snow i.f{background:none;box-shadow:none;border-radius:0;width:auto;height:auto;font-style:normal;font-size:var(--sz,12px);line-height:1;color:#fffefd;text-shadow:0 1px 3px rgba(98,82,68,.38),0 0 6px rgba(255,255,255,.9);animation-name:nySnowSpin}
+@keyframes nySnow{
+ 0%{opacity:0;transform:translate3d(0,0,0)}
+ 10%{opacity:var(--sop,.88)}
+ 28%{transform:translate3d(var(--sw1,14px),28vh,0)}
+ 54%{transform:translate3d(var(--sw2,-12px),54vh,0)}
+ 78%{opacity:var(--sop,.82);transform:translate3d(var(--sw3,16px),78vh,0)}
+ 100%{opacity:0;transform:translate3d(var(--sdx,6px),104vh,0)}
+}
+@keyframes nySnowSpin{
+ 0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}
+ 10%{opacity:var(--sop,.9)}
+ 30%{transform:translate3d(var(--sw1,16px),30vh,0) rotate(80deg)}
+ 60%{transform:translate3d(var(--sw2,-14px),60vh,0) rotate(170deg)}
+ 84%{opacity:var(--sop,.78)}
+ 100%{opacity:0;transform:translate3d(var(--sdx,8px),104vh,0) rotate(260deg)}
+}
+@media(prefers-reduced-motion:reduce){.ny-snow{display:none}}
+#p0{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#fcf7f1 0%,#eee5d9 56%,#ded2c2 100%)}
 #p0 .inner{position:relative;z-index:2;width:min(100%,480px)}
 #p0 .kicker{margin-bottom:8px}
 .ny-stage{position:relative;width:min(100%,356px);height:clamp(268px,76vw,316px);margin:4px auto 4px;display:flex;align-items:flex-end;justify-content:center}
@@ -440,7 +488,19 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
  <button class="btn" onclick="go(3)">Anılara bakalım</button>
 </div></section>
 
-<section class="page" id="p2"><div class="inner">
+<section class="page" id="p2">
+ <button type="button" class="chapter-note-btn" id="chapterNoteBtn" onclick="openCurrentChapterNote()" aria-label="Bölüm notunu tekrar oku">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="8" x2="16" y2="8"></line><line x1="9" y1="12" x2="14" y2="12"></line></svg>
+  <span>Not</span>
+ </button>
+ <button type="button" class="vinyl-btn" id="vinylToggle" onclick="toggleSound()" title="Ajda Pekkan – Düşünme Hiç" aria-label="Ajda Pekkan – Düşünme Hiç müziğini kapat" aria-pressed="true">
+  <span class="vnote n1" aria-hidden="true">♪</span>
+  <span class="vnote n2" aria-hidden="true">♫</span>
+  <span class="vinyl-disc" aria-hidden="true"></span>
+  <span class="vinyl-arm" aria-hidden="true"></span>
+ </button>
+ <audio id="albumMusic" src="./assets/media/dusunme-hic.mp3" preload="auto" loop playsinline></audio>
+ <div class="inner">
  <div class="kicker" id="photoKicker">Birlikte geçen zamanlar</div><h1 id="photoTitle">O günlerden biri…</h1>
  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Fotoğrafın arka yüzündeki notu görmek için dokun">
   <div class="stage-inner">
@@ -457,7 +517,7 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
    <div class="chapter-title" id="chapterTitle"></div>
    <div class="chapter-rule"></div>
    <p class="chapter-line" id="chapterLine"></p>
-   <div class="chapter-skip">Devam etmek için dokun</div>
+   <div class="chapter-skip" id="chapterSkip">Devam etmek için dokun</div>
   </div>
  </div>
  <div class="caption" id="photoCaption" style="display:none"></div>
@@ -534,6 +594,20 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
  <button class="btn" onclick="go(9)">Asıl sürpriz ne?</button>
 </div></section>
 
+<section class="page cinema-dialogue" id="pInfo"><div class="inner">
+ <div class="kicker">Bilgilendirme</div><h1>Ufak bir bilgilendirme.</h1>
+ <div class="info-note-card">
+  <p>Sürpriz istediğimiz gibi olmadı, sana unutamayacağın güzel bir anı bırakmak istemiştik — pardoooooonnnnnnnn!</p>
+  <p>Ama amacımıza ulaştık, seni mutlu ettik. Hep beraber; Durum, İrmik ve Kayısı olarak umarız hepimizin dileği seninle uzun zamanlar boyunca güzel ve mutlu günler geçirmek.</p>
+  <p>Daha biz buluşup makarna yiyeceğiz, waffle yiyeceğiz… Çokk planımız var, bunlar daha başlangıçç (hele bi yapmayalım 👿👿👿).</p>
+  <p>Neyse, dememiz o ki iyi ki varsın, iyi ki senin gibi biriyle tanışmışızz.</p>
+ </div>
+ <div class="info-next-lead">Yine de hazırladığımız o son sürprizi görmeden geçmeyelim…</div>
+ <div class="nav-row" style="margin-top:12px">
+  <button class="btn" onclick="go(10)">Karekoda geç</button>
+ </div>
+</div></section>
+
 <section class="page cinema-dialogue" id="pQR"><div class="inner">
  <div class="kicker">Asıl sürpriz</div><h1>Şimdi kameranı aç.</h1>
  <p>Buradan sonrası için telefonunun kamerasıyla şu karekodu okutman yeterli…</p>
@@ -550,6 +624,10 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
    </div>
    <div class="qr-foot">Telefonunun kamerasını yaklaştır</div>
   </div>
+ </div>
+ <div class="qr-fallback">
+  <p class="qr-fallback-text">Karekodu okutamazsan ya da kameran açılmazsa buradan doğrudan geçebilirsin.</p>
+  <a class="qr-fallback-btn" href="https://ardagrsy.github.io/son-sahne-/" target="_blank" rel="noopener noreferrer">Okutamazsan buraya dokun →</a>
  </div>
 </div></section>
 <style>
@@ -597,6 +675,14 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
 .qr-slot{position:relative;aspect-ratio:1;padding:6px;border-radius:18px;background:#fffdfd;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 1px rgba(72,22,42,.06)}
 .qr-slot img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px;image-rendering:pixelated;image-rendering:crisp-edges}
 .qr-foot{margin-top:13px;padding-top:11px;border-top:1px solid rgba(244,215,203,.16);font:italic 12.5px/1.35 Georgia,"Times New Roman",serif;color:#d9c3b8;letter-spacing:.01em}
+.info-note-card{margin:20px auto 18px;max-width:440px;padding:24px 22px;border-radius:18px;background:linear-gradient(160deg,rgba(255,244,237,.09),rgba(34,21,29,.55));border:1px solid rgba(244,215,203,.2);box-shadow:0 20px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,244,237,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:left}
+.info-note-card p{margin:0 0 13px;font-size:15.5px;line-height:1.7;color:#f3e6de}
+.info-note-card p:last-child{margin-bottom:0;color:#fff4ed;font-style:italic}
+.info-next-lead{margin:4px auto 0;max-width:340px;font:italic 14px/1.55 Georgia,"Times New Roman",serif;color:#d8c1b6}
+.qr-fallback{margin:18px auto 0;max-width:310px;padding-top:14px;border-top:1px solid rgba(244,215,203,.14);display:flex;flex-direction:column;align-items:center;gap:10px}
+.qr-fallback-text{margin:0!important;font:italic 13px/1.5 Georgia,"Times New Roman",serif;color:#cdb7ac!important}
+.qr-fallback-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 18px;border-radius:999px;border:1px solid rgba(244,215,203,.34);background:rgba(255,244,237,.07);color:#f5e4da;font:600 13px/1 Arial,sans-serif;letter-spacing:.03em;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.qr-fallback-btn:hover,.qr-fallback-btn:focus-visible{background:rgba(255,244,237,.15);border-color:rgba(244,215,203,.6);transform:translateY(-1px);outline:none}
 @keyframes qrAura{0%{opacity:.78;transform:scale(.95)}100%{opacity:1;transform:scale(1.06)}}
 @keyframes qrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes qrRing{to{--qr-angle:360deg}}
@@ -614,7 +700,7 @@ body.cinema-mode .sound-btn{background:#1d1720aa;border-color:#ffffff2e;color:#f
 #bouquetVideo::-webkit-media-controls,#bouquetVideo::-webkit-media-controls-overlay-play-button,#bouquetVideo::-webkit-media-controls-start-playback-button,#bouquetVideo::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
 #bouquetVideo{background:transparent!important}
 </style>
-<script>const PHOTOS=['./assets/media/photo-1.jpg','./assets/media/photo-2.jpg','./assets/media/photo-3.jpg','./assets/media/photo-4.jpg','./assets/media/photo-5.jpg','./assets/media/photo-6.jpg','./assets/media/photo-7.jpg','./assets/media/photo-8.jpg','./assets/media/photo-9.jpg','./assets/media/photo-irmak-1.jpg','./assets/media/photo-irmak-2.jpg','./assets/media/photo-irmak-3.jpg','./assets/media/photo-irmak-4.jpg','./assets/media/photo-irmak-5.jpg','./assets/media/photo-irmak-6.jpg'];const BOUQUET_SRC='./assets/media/bouquet.mp4';</script>
+<script>const PHOTOS=['./assets/media/photo-1.jpg','./assets/media/photo-2.jpg','./assets/media/photo-3.jpg','./assets/media/photo-4.jpg','./assets/media/photo-5.jpg','./assets/media/photo-6.jpg','./assets/media/photo-7.jpg','./assets/media/photo-8.jpg','./assets/media/photo-9.jpg','./assets/media/photo-irmak-1.jpg','./assets/media/photo-irmak-2.jpg','./assets/media/photo-irmak-3.jpg','./assets/media/photo-irmak-4.jpg','./assets/media/photo-irmak-5.jpg','./assets/media/photo-irmak-6.jpg','./assets/media/photo-buse-new-1.jpg','./assets/media/photo-buse-new-2.jpg','./assets/media/photo-buse-new-3.jpg'];const BOUQUET_SRC='./assets/media/bouquet.mp4';</script>
 <script>
 const pages=[...document.querySelectorAll('.page')];
 let cinemaTimer=null, cinemaRAF=null, envTimer=null, revealTimer=null, envOpening=false, cinemaStarted=false, bouquetURL=null;
@@ -633,52 +719,116 @@ function getAudio(){
 }
 function updateSoundBtn(){
  const btn=document.getElementById('soundToggle');
- if(!btn)return;
- btn.classList.toggle('muted',soundMuted);
- btn.setAttribute('aria-pressed',soundMuted?'false':'true');
- btn.setAttribute('aria-label',soundMuted?'Sesi aç':'Sesi kapat');
+ if(btn){
+  btn.classList.toggle('muted',soundMuted);
+  btn.setAttribute('aria-pressed',soundMuted?'false':'true');
+  btn.setAttribute('aria-label',soundMuted?'Sesi aç':'Sesi kapat');
+ }
+ const vb=document.getElementById('vinylToggle');
+ if(vb){
+  const music=document.getElementById('albumMusic');
+  const isPlaying=!soundMuted&&ambientActive&&!!(music&&!music.paused);
+  vb.classList.toggle('playing',isPlaying);
+  vb.classList.toggle('muted',soundMuted);
+  vb.setAttribute('aria-pressed',isPlaying?'true':'false');
+  vb.setAttribute('aria-label',isPlaying?'Ajda Pekkan – Düşünme Hiç müziğini kapat':'Ajda Pekkan – Düşünme Hiç müziğini aç');
+ }
 }
 function haptic(p){
  try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}
 }
-let ambientTimer=null, ambientStep=0;
-const AMBIENT_PROGRESSION=[
- [174.61,220,261.63,329.63],
- [130.81,196,246.94,329.63],
- [146.83,220,261.63,349.23],
- [116.54,174.61,220,293.66]
-];
-function playAmbientStep(){
- if(soundMuted||!cinemaStarted)return;
- const ctx=getAudio();if(!ctx)return;
- try{
-  const chord=AMBIENT_PROGRESSION[ambientStep%AMBIENT_PROGRESSION.length];
-  ambientStep++;
-  const t=ctx.currentTime+0.02;
-  chord.forEach((f,i)=>{
-   playTone(ctx,f*2,t+i*0.42,2.6,0.017,'sine');
-   if(i===0)playTone(ctx,f,t,3.1,0.012,'triangle');
-  });
- }catch(e){}
+let ambientActive=false, musicFadeTimer=null;
+const MUSIC_TARGET_VOL=0.55;
+function clearMusicFade(){
+ if(musicFadeTimer){clearInterval(musicFadeTimer);musicFadeTimer=null}
+}
+function fadeMusicVolume(music,target,durMs,onDone){
+ clearMusicFade();
+ let startVol=0;
+ try{startVol=typeof music.volume==='number'?music.volume:target}catch(e){startVol=target}
+ const steps=Math.max(1,Math.round(durMs/35));
+ let step=0;
+ musicFadeTimer=setInterval(()=>{
+  step++;
+  const p=Math.min(1,step/steps);
+  const eased=p*(2-p);
+  try{music.volume=Math.max(0,Math.min(1,startVol+(target-startVol)*eased))}catch(e){}
+  if(p>=1){
+   clearMusicFade();
+   if(typeof onDone==='function')onDone();
+  }
+ },35);
+}
+function getAlbumMusic(){
+ const music=document.getElementById('albumMusic');
+ if(music&&!music.__boundVinyl){
+  music.__boundVinyl=true;
+  music.addEventListener('play',updateSoundBtn);
+  music.addEventListener('pause',updateSoundBtn);
+  music.addEventListener('ended',updateSoundBtn);
+ }
+ return music;
 }
 function startAmbientMusic(){
- stopAmbientMusic();
- if(soundMuted)return;
- ambientStep=0;
- playAmbientStep();
- ambientTimer=setInterval(playAmbientStep,3200);
+ clearMusicFade();
+ if(soundMuted){ambientActive=false;updateSoundBtn();return}
+ const music=getAlbumMusic();
+ if(!music){ambientActive=false;updateSoundBtn();return}
+ ambientActive=true;
+ try{
+  if(music.paused)music.volume=0.02;
+ }catch(e){}
+ let playPromise;
+ try{playPromise=music.play()}catch(e){playPromise=null}
+ if(playPromise&&typeof playPromise.then==='function'){
+  playPromise.then(()=>{
+   if(!ambientActive||soundMuted){
+    try{music.pause()}catch(e){}
+    updateSoundBtn();
+    return;
+   }
+   updateSoundBtn();
+   fadeMusicVolume(music,MUSIC_TARGET_VOL,1400);
+  }).catch(()=>{
+   ambientActive=false;
+   updateSoundBtn();
+  });
+ }else{
+  updateSoundBtn();
+  fadeMusicVolume(music,MUSIC_TARGET_VOL,1400);
+ }
 }
-function stopAmbientMusic(){
- if(ambientTimer){clearInterval(ambientTimer);ambientTimer=null}
+function stopAmbientMusic(immediate){
+ ambientActive=false;
+ clearMusicFade();
+ const music=getAlbumMusic();
+ if(!music){updateSoundBtn();return}
+ if(music.paused||immediate){
+  try{music.pause()}catch(e){}
+  try{music.volume=MUSIC_TARGET_VOL}catch(e){}
+  updateSoundBtn();
+  return;
+ }
+ updateSoundBtn();
+ fadeMusicVolume(music,0,550,()=>{
+  if(ambientActive)return;
+  try{music.pause()}catch(e){}
+  updateSoundBtn();
+ });
 }
 function toggleSound(){
  soundMuted=!soundMuted;
  try{localStorage.setItem(SOUND_KEY,soundMuted?'1':'0')}catch(e){}
- updateSoundBtn();
  if(soundMuted){
-  stopAmbientMusic();
+  stopAmbientMusic(true);
  }else{
-  playSound('tap');
+  const p2=document.getElementById('p2');
+  if(p2&&p2.classList.contains('active')){
+   startAmbientMusic();
+  }else{
+   playSound('tap');
+   updateSoundBtn();
+  }
  }
 }
 function playTone(ctx,freq,start,dur,gainPeak,type){
@@ -782,13 +932,48 @@ initPetals();
 function initSnow(){
  const host=document.getElementById('nySnow');
  if(!host||host.children.length)return;
- for(let i=0;i<18;i++){
+ const count=52;
+ for(let i=0;i<count;i++){
   const el=document.createElement('i');
-  if(i%3===0)el.className='g';
-  el.style.left=(3+Math.random()*94)+'%';
-  el.style.setProperty('--sd',(7.5+Math.random()*6.5)+'s');
-  el.style.setProperty('--sdel',(Math.random()*6)+'s');
-  el.style.setProperty('--sdx',Math.round((Math.random()*2-1)*38)+'px');
+  let dur,sz,op;
+  if(i<9){
+   el.className='f';
+   el.textContent='❄';
+   sz=9+Math.random()*5;
+   dur=10+Math.random()*6;
+   op=(0.72+Math.random()*0.22).toFixed(2);
+  }else if(i<15){
+   el.className='g';
+   sz=2.6+Math.random()*1.8;
+   dur=9+Math.random()*6;
+   op=(0.58+Math.random()*0.25).toFixed(2);
+  }else if(i<27){
+   el.className='l';
+   sz=6.5+Math.random()*3;
+   dur=7.5+Math.random()*3.5;
+   op=(0.76+Math.random()*0.2).toFixed(2);
+  }else if(i<40){
+   el.className='m';
+   sz=4.2+Math.random()*1.8;
+   dur=9+Math.random()*4.5;
+   op=(0.72+Math.random()*0.22).toFixed(2);
+  }else{
+   el.className='s';
+   sz=2.6+Math.random()*1.4;
+   dur=11.5+Math.random()*6;
+   op=(0.55+Math.random()*0.25).toFixed(2);
+  }
+  const amp=14+Math.random()*22;
+  const dir=Math.random()<0.5?-1:1;
+  el.style.left=(Math.random()*98)+'%';
+  el.style.setProperty('--sz',sz.toFixed(1)+'px');
+  el.style.setProperty('--sd',dur.toFixed(2)+'s');
+  el.style.setProperty('--sdel',(-Math.random()*dur).toFixed(2)+'s');
+  el.style.setProperty('--sop',op);
+  el.style.setProperty('--sw1',Math.round(dir*amp)+'px');
+  el.style.setProperty('--sw2',Math.round(-dir*amp*0.85)+'px');
+  el.style.setProperty('--sw3',Math.round(dir*amp*0.95)+'px');
+  el.style.setProperty('--sdx',Math.round((Math.random()*2-1)*24)+'px');
   host.appendChild(el);
  }
 }
@@ -864,36 +1049,42 @@ function go(n,silent){
  if(envTimer){clearTimeout(envTimer);envTimer=null}
  if(revealTimer){clearTimeout(revealTimer);revealTimer=null}
  if(n!==3&&typeof hideChapterFlash==='function')hideChapterFlash();
- stopAmbientMusic();
+ if(n!==3)stopAmbientMusic();
  pages.forEach((p,i)=>p.classList.toggle('active',i===n));
  document.body.classList.toggle('cinema-mode',n>=7);
+ document.body.classList.toggle('on-album',n===3);
  window.scrollTo(0,0);
  if(!silent)playSound('page');
  if(n===0){resetEnvelope()}
- if(n===3&&typeof showChapterFlash==='function'&&typeof slides!=='undefined'){
-  const ch=slides[idx].chapter||slides[idx].group;
-  if(!seenChapters.has(ch)){seenChapters.add(ch);showChapterFlash(ch)}
+ if(n===3){
+  if(!ambientActive)startAmbientMusic();
+  if(typeof showChapterFlash==='function'&&typeof slides!=='undefined'){
+   const ch=slides[idx].chapter||slides[idx].group;
+   if(!seenChapters.has(ch)){seenChapters.add(ch);showChapterFlash(ch)}
+  }
  }
  if(n===7){resetGiftVote()}
 }
 const slides=[
  /* 1. Sınıf anıları */
- {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Kalabalık ama güzel günler',src:PHOTOS[0],backDate:'11 Haziran',caption:'“O zaman sıradan bir gündü belki ama şimdi bakınca ne güzel günlermiş.”'},
- {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Bir başka güzel gün',src:PHOTOS[1],backDate:'25 Haziran',caption:'“Şu fotoğrafa bakınca insan ister istemez gülümsüyor.”'},
- {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Zaman ne çabuk geçmiş',src:PHOTOS[8],backDate:'11 Haziran',caption:'“Daha o zamanlardan ne anılar biriktirmişiz.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Kalabalık ama güzel günler',src:PHOTOS[0],backDate:'11 Haziran 2026 Perşembe 13:43',caption:'“O zaman sıradan bir gündü belki ama şimdi bakınca ne güzel günlermiş.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Bir başka güzel gün',src:PHOTOS[1],backDate:'25 Haziran 2026 Perşembe 19:37',caption:'“Şu fotoğrafa bakınca insan ister istemez gülümsüyor.”'},
+ {chapter:'Sınıf anıları',group:'Sınıf anıları',title:'Zaman ne çabuk geçmiş',src:PHOTOS[8],backDate:'11 Haziran 2026 Perşembe 15:42',caption:'“Daha o zamanlardan ne anılar biriktirmişiz.”'},
  /* 2. Osman’la anılar */
- {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bu ikili…',src:PHOTOS[2],noteAuthor:'Osman',caption:'“Bu ikilinin olduğu yerde normal bir gün geçmesi zaten beklenemez. 😂”'},
- {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bir fotoğraf daha',src:PHOTOS[4],noteAuthor:'Osman',caption:'“Bazı anılar anlatılmaz, fotoğrafına bakıp gülünür.”'},
+ {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bu ikili…',src:PHOTOS[2],backDate:'11 Haziran 2026 Perşembe 15:27',backNote:'“Okulu özlememin sebeplerinden biriyle foto çekinmişim bacımın güzelliği şaka mıııııııııııııı 💅💅💅”',noteAuthor:'Osman',caption:'“Okulu özlememin sebeplerinden biriyle foto çekinmişim bacımın güzelliği şaka mıııııııııııııı 💅💅💅”'},
+ {chapter:'Osman’la anılar',group:'Osman’la anılar',title:'Bir fotoğraf daha',src:PHOTOS[4],backDate:'18 Eylül Cuma 20.20',backNote:'“Birazda ciddilik iyiki hayatımdasın iyiki bacımsın seni çok seviyorum 😘”',noteAuthor:'Osman',caption:'“Birazda ciddilik iyiki hayatımdasın iyiki bacımsın seni çok seviyorum 😘”'},
  /* 3. Irmak’la anılar */
- {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[9],backDate:'11 Aralık 2025',backNote:'“Benim hep iyi ki diyeceğim insan”',noteAuthor:'Irmak',caption:'“Benim hep iyi ki diyeceğim insan”'},
- {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[13],backDate:'12 Eylül',backNote:'“Benim bir tanem”',noteAuthor:'Irmak',caption:'“Benim bir tanem”'},
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[9],backDate:'11 Aralık 2025 Perşembe',backNote:'“Benim hep iyi ki diyeceğim insan”',noteAuthor:'Irmak',caption:'“Benim hep iyi ki diyeceğim insan”'},
+ {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[13],backDate:'12 Eylül 2026 Cumartesi',backNote:'“Benim bir tanem”',noteAuthor:'Irmak',caption:'“Benim bir tanem”'},
  {chapter:'Irmak’la anılar',group:'Irmak’la anılar',title:'Irmak & Buse',src:PHOTOS[14],backDate:'9 Haziran',backNote:'“Giyinme kabinine beraber girdiğimiz bacıyla yeahh 😜😜😜”',noteAuthor:'Irmak',caption:'“Giyinme kabinine beraber girdiğimiz bacıyla yeahh 😜😜😜”'},
  /* 4. Osman, Irmak & Buse */
  {chapter:'Osman, Irmak & Buse',group:'Osman, Irmak & Buse',title:'Osman, Irmak & Buse',src:PHOTOS[10],backDate:'24 Aralık',backNote:'“Hep böyle gülmemiz dileğiyle iyikiler 😜”',noteAuthor:'Irmak',caption:'“Hep böyle gülmemiz dileğiyle iyikiler 😜”'},
  {chapter:'Osman, Irmak & Buse',group:'Osman, Irmak & Buse',title:'Osman, Irmak & Buse',src:PHOTOS[11],backDate:'3 Mart',backNote:'“Biriktirdiğimiz güzelliklere”',noteAuthor:'Irmak',caption:'“Biriktirdiğimiz güzelliklere”'},
  {chapter:'Osman, Irmak & Buse',group:'Osman, Irmak & Buse',title:'Osman, Irmak & Buse',src:PHOTOS[12],backDate:'9 Mart',backNote:'“Marjinal insanlar sushi yemeye giderken 🙌”',noteAuthor:'Irmak',caption:'“Marjinal insanlar sushi yemeye giderken 🙌”'},
  /* 5. Buse’den tek kareler */
- {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'Güzel zamanlardı',src:PHOTOS[6],caption:'“İyi ki böyle anılar biriktirmişiz.”'},
+ {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'Gün batımı gibi',src:PHOTOS[15],caption:'“Güneş denize böyle yakışıyorsa, bu manzara da sana bir o kadar yakışmış — hep ışığınla parılda.”'},
+ {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'Tam bir tablo',src:PHOTOS[16],caption:'“Hiç çaba göstermeden bu kadar güzel çıkabilmen gerçekten haksızlık… İyi ki varsın, iyi ki bu kare bizde var.”'},
+ {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'En huzurlu kare',src:PHOTOS[17],caption:'“Huzur bir fotoğraf olsaydı kesinlikle bu olurdu — yüzündeki o güzel tebessüm hiç eksilmesin.”'},
  {chapter:'Buse’den kareler',group:'Küçük bir an',title:'Bunu da koyalım dedim',src:PHOTOS[3],caption:'“Bunu özellikle koymasam olmazdı. 😂”'},
  {chapter:'Buse’den kareler',group:'Küçük bir an',title:'Tam da böyle',src:PHOTOS[5],caption:'“Kameraya yakalanan güzel anlardan biri daha.”'},
  {chapter:'Buse’den kareler',group:'Bir güzel kare',title:'Bu fotoğrafı seviyorum',src:PHOTOS[7],caption:'“Bazı fotoğraflar gerçekten güzel bir anı olarak kalıyor.”'}
@@ -918,7 +1109,7 @@ const CHAPTER_INTROS={
  'Osman’la anılar':{kicker:'Bölüm 2 · Dikkat',title:'Osman’la anılar',line:'“Bundan sonraki karelerde ciddiyet seviyesi hızla düşüyor.”'},
  'Irmak’la anılar':{kicker:'Bölüm 3 · Ses açılmasın mı?',title:'Irmak’la anılar',line:'“Enerji birden ikiye katlandı — bu ikilinin baş başa sahnesi başlıyor.”'},
  'Osman, Irmak & Buse':{kicker:'Bölüm 4 · Üçlü ekip',title:'Osman, Irmak & Buse',line:'“Bu üçlü bir araya gelince ortada sakin bir an kalmıyor.”'},
- 'Buse’den kareler':{kicker:'Son bölüm',title:'Sadece sen',line:'“Tamam tamam, şimdi sıra senin tek karelerinde.”'}
+ 'Buse’den kareler':{kicker:'Son bölüm · En güzeli',title:'Ve şimdi sadece sen',line:'“En güzel kareleri hep sona sakladık; gülüşün her ortama ışık, varlığın her anıya anlam katıyor. Bu sahne tamamen senin.”'}
 };
 let seenChapters=new Set(), chapterTimer=null;
 function hideChapterFlash(){
@@ -926,7 +1117,7 @@ function hideChapterFlash(){
  const cf=document.getElementById('chapterFlash');
  if(cf)cf.classList.remove('show');
 }
-function showChapterFlash(group){
+function showChapterFlash(group,manual){
  const info=CHAPTER_INTROS[group];
  if(!info)return;
  const cf=document.getElementById('chapterFlash');
@@ -934,31 +1125,46 @@ function showChapterFlash(group){
  document.getElementById('chapterKicker').textContent=info.kicker;
  document.getElementById('chapterTitle').textContent=info.title;
  document.getElementById('chapterLine').textContent=info.line;
+ const sk=document.getElementById('chapterSkip');
+ if(sk)sk.textContent=manual?'Kapatmak için dokun':'Devam etmek için dokun';
  cf.classList.add('show');
  playSound('chapter');
  haptic(10);
- if(chapterTimer)clearTimeout(chapterTimer);
- chapterTimer=setTimeout(hideChapterFlash,3500);
+ if(chapterTimer){clearTimeout(chapterTimer);chapterTimer=null}
+ if(!manual)chapterTimer=setTimeout(hideChapterFlash,3500);
+}
+function openCurrentChapterNote(){
+ if(isChapterFlashOpen()){hideChapterFlash();return}
+ const p=slides[idx];
+ if(!p)return;
+ showChapterFlash(p.chapter||p.group,true);
 }
 const slideDeck=document.getElementById('slideDeck');
 const slideEls=slides.map((s,i)=>{
  const item=document.createElement('div');
  item.className='slide-item'+(i===0?' is-active':'');
  item.dataset.index=String(i);
- const bg=document.createElement('img');
- bg.className='bg';
- bg.alt='';
- bg.decoding='async';
- bg.loading='eager';
- bg.src=s.src;
- const fg=document.createElement('img');
- fg.className='fg';
- fg.alt=s.title||'Anı fotoğrafı';
- fg.decoding='async';
- fg.loading='eager';
- fg.src=s.src;
- item.appendChild(bg);
- item.appendChild(fg);
+ if(s.placeholder){
+  const wrap=document.createElement('div');
+  wrap.className='slide-empty';
+  wrap.innerHTML='<div class="slide-empty-frame"><span class="slide-empty-mark">✦</span><span class="slide-empty-title">Bu kare şimdilik boş</span><span class="slide-empty-sub">Yeni fotoğraf eklenecek</span></div>';
+  item.appendChild(wrap);
+ }else{
+  const bg=document.createElement('img');
+  bg.className='bg';
+  bg.alt='';
+  bg.decoding='async';
+  bg.loading='eager';
+  bg.src=s.src;
+  const fg=document.createElement('img');
+  fg.className='fg';
+  fg.alt=s.title||'Anı fotoğrafı';
+  fg.decoding='async';
+  fg.loading='eager';
+  fg.src=s.src;
+  item.appendChild(bg);
+  item.appendChild(fg);
+ }
  if(slideDeck)slideDeck.appendChild(item);
  return item;
 });
@@ -969,7 +1175,7 @@ function renderPhoto(first){
  const ch=p.chapter||p.group;
  const showIntro=!first&&!seenChapters.has(ch);
  if(showIntro)seenChapters.add(ch);
- document.getElementById('photoKicker').textContent=p.group+(p.backDate?' · '+p.backDate:'');
+ document.getElementById('photoKicker').textContent=p.group;
  document.getElementById('photoTitle').textContent=p.title;
  document.getElementById('backKicker').textContent=(p.backDate?p.backDate+' · ':'')+p.group;
  document.getElementById('backNote').textContent=p.backNote||p.caption;
